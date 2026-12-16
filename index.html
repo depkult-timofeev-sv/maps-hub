@@ -13,9 +13,10 @@
 
         body {
             min-height: 100vh;
+            /* Лёгкий многослойный фон без blur-фильтров */
             background:
                 radial-gradient(circle at 15% 20%, rgba(120,200,120,0.35) 0%, transparent 40%),
-                radial-gradient(circle at 85% 15%, rgba(255,220,120,0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(255,220,120,0.22) 0%, transparent 45%),
                 radial-gradient(circle at 50% 90%, rgba(60,120,80,0.45) 0%, transparent 55%),
                 linear-gradient(135deg, #1f4d2e 0%, #2f6b3a 45%, #3d7a4a 100%);
             display: flex;
@@ -28,7 +29,7 @@
             overflow: hidden;
         }
 
-        /* Точечный паттерн */
+        /* Точечный паттерн — статичный, без анимации */
         body::before {
             content: "";
             position: absolute; inset: 0;
@@ -41,27 +42,24 @@
             z-index: 0;
         }
 
-        /* Анимированные светящиеся сферы */
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.45;
+        /* Статичные мягкие световые пятна вместо тяжёлых blur-сфер */
+        body::after {
+            content: "";
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(120, 220, 140, 0.18) 0%, transparent 28%),
+                radial-gradient(circle at 88% 82%, rgba(255, 220, 120, 0.14) 0%, transparent 30%);
             pointer-events: none;
             z-index: 0;
-            animation: orbFloat 14s ease-in-out infinite alternate;
         }
-        .orb-1 { width: 380px; height: 380px; background: #5cb85c; top: -120px; left: -100px; }
-        .orb-2 { width: 420px; height: 420px; background: #e6c86b; bottom: -150px; right: -120px; opacity: 0.25; animation-delay: -5s; }
-        .orb-3 { width: 300px; height: 300px; background: #7ad0a0; top: 45%; left: 55%; opacity: 0.2; animation-delay: -9s; }
 
-        /* Светлячки */
+        /* Светлячки — мало, без box-shadow, только transform/opacity */
         .particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
         .particle {
             position: absolute;
             background: rgba(230, 255, 230, 0.85);
             border-radius: 50%;
-            box-shadow: 0 0 8px rgba(200, 255, 200, 0.9);
+            will-change: transform, opacity;
             animation: floatParticle linear infinite;
         }
 
@@ -70,7 +68,7 @@
             margin-bottom: 38px;
             position: relative;
             z-index: 2;
-            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         .badge {
             display: inline-block;
@@ -83,9 +81,7 @@
             padding: 6px 14px;
             border-radius: 999px;
             margin-bottom: 16px;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: all 0.3s ease;
+            transition: background 0.25s ease, transform 0.25s ease;
         }
         .badge:hover {
             background: rgba(255,255,255,0.22);
@@ -100,7 +96,6 @@
         }
         .header h1 .leaf {
             display: inline-block;
-            filter: drop-shadow(0 0 10px rgba(140, 230, 160, 0.6));
             animation: sway 3s ease-in-out infinite;
         }
         .header p {
@@ -118,8 +113,7 @@
             gap: 26px;
             position: relative;
             z-index: 2;
-            perspective: 1000px;
-            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
         }
 
         .card {
@@ -132,29 +126,27 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 12px 32px rgba(0,0,0,0.22);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.28s ease;
             background: #fff;
-            transform-style: preserve-3d;
             will-change: transform;
         }
 
         .card:hover {
-            box-shadow: 0 24px 52px rgba(0,0,0,0.32);
+            transform: translateY(-6px);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32);
         }
 
-        /* Блик, бегущий по карточке при наведении */
         .card::before {
             content: "";
             position: absolute; inset: 0;
             opacity: 0.9;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
             pointer-events: none;
             z-index: 0;
         }
         .card:hover::before { opacity: 1; }
 
-        /* Цветное свечение */
         .card::after {
             content: "";
             position: absolute;
@@ -162,13 +154,13 @@
             border-radius: 50%;
             right: -55px; top: -55px;
             opacity: 0.25;
-            transition: transform 0.45s ease, opacity 0.45s ease;
+            transition: transform 0.35s ease, opacity 0.35s ease;
             pointer-events: none;
             z-index: 0;
         }
         .card:hover::after {
-            transform: scale(1.2);
-            opacity: 0.45;
+            transform: scale(1.15);
+            opacity: 0.4;
         }
 
         .card > * { position: relative; z-index: 1; }
@@ -177,13 +169,12 @@
             font-size: 40px;
             margin-bottom: 12px;
             line-height: 1;
-            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: inline-block;
             width: fit-content;
         }
         .card:hover .card-icon {
-            transform: scale(1.18) translateY(-3px) rotate(-5deg);
+            transform: scale(1.15) translateY(-3px) rotate(-4deg);
         }
 
         .card-type {
@@ -196,7 +187,7 @@
             border-radius: 999px;
             margin-bottom: 10px;
             width: fit-content;
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease;
         }
         .card:hover .card-type {
             transform: translateX(4px);
@@ -211,7 +202,6 @@
             letter-spacing: -0.2px;
         }
 
-        /* Стрелка при наведении */
         .card-arrow {
             position: absolute;
             bottom: 24px;
@@ -225,7 +215,7 @@
             justify-content: center;
             opacity: 0;
             transform: translateX(-8px);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.28s ease, transform 0.28s ease, background 0.28s ease;
             z-index: 1;
         }
         .card-arrow svg {
@@ -252,7 +242,7 @@
             color: #8a6d1f;
         }
         .card--serebryanyy:hover {
-            box-shadow: 0 24px 52px rgba(0,0,0,0.32), 0 0 32px rgba(230, 200, 107, 0.35);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(230, 200, 107, 0.3);
         }
 
         .card--tepiliy::before {
@@ -266,27 +256,22 @@
             color: #1f6b8a;
         }
         .card--tepiliy:hover {
-            box-shadow: 0 24px 52px rgba(0,0,0,0.32), 0 0 32px rgba(107, 181, 216, 0.35);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(107, 181, 216, 0.3);
         }
 
-        /* Анимации */
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(24px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -30px) scale(1.12); }
-        }
         @keyframes sway {
-            0%, 100% { transform: rotate(-8deg) scale(1); }
-            50% { transform: rotate(8deg) scale(1.1); }
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
         }
         @keyframes floatParticle {
-            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
-            10% { opacity: 0.85; }
-            90% { opacity: 0.85; }
-            100% { transform: translateY(-100vh) translateX(50px) scale(0.4); opacity: 0; }
+            0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translate3d(40px, -100vh, 0) scale(0.5); opacity: 0; }
         }
 
         @media (max-width: 600px) {
@@ -298,15 +283,15 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            * { animation: none !important; transition: none !important; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="particles" id="particles"></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
 
     <div class="header">
         <div class="badge">Особо охраняемые зелёные территории</div>
@@ -339,38 +324,21 @@
     </div>
 
     <script>
-        // Светлячки
+        // Всего 6 светлячков, без box-shadow, только transform/opacity
         const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 6; i++) {
             const p = document.createElement('div');
             p.classList.add('particle');
-            const size = Math.random() * 4 + 2;
+            const size = Math.random() * 3 + 2;
             p.style.width = size + 'px';
             p.style.height = size + 'px';
             p.style.left = Math.random() * 100 + '%';
             p.style.top = Math.random() * 100 + '%';
-            p.style.animationDuration = (Math.random() * 12 + 8) + 's';
-            p.style.animationDelay = (Math.random() * -15) + 's';
-            p.style.opacity = Math.random() * 0.5 + 0.3;
+            p.style.animationDuration = (Math.random() * 14 + 10) + 's';
+            p.style.animationDelay = (Math.random() * -20) + 's';
+            p.style.opacity = Math.random() * 0.4 + 0.3;
             particlesContainer.appendChild(p);
         }
-
-        // 3D-наклон карточек за курсором
-        document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const cx = rect.width / 2;
-                const cy = rect.height / 2;
-                const rotateX = ((y - cy) / cy) * -4;
-                const rotateY = ((x - cx) / cx) * 4;
-                card.style.transform = `translateY(-6px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-            });
-        });
     </script>
 </body>
 </html>
