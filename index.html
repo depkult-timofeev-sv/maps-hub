@@ -25,7 +25,6 @@
             overflow: hidden;
         }
 
-        /* Лёгкий паттерн из «листьев» на фоне */
         body::before {
             content: "";
             position: absolute; inset: 0;
@@ -74,63 +73,91 @@
             width: 100%;
             max-width: 900px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 24px;
             position: relative;
             z-index: 1;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 26px 24px 22px;
             text-decoration: none;
             color: #222;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.22);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            background: #fff;
         }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 48px rgba(0,0,0,0.3);
+        }
+
+        /* Декоративный градиент внутри карточки */
         .card::before {
             content: "";
             position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(47,107,58,0.10), rgba(120,200,120,0.12));
-            opacity: 0;
+            opacity: 0.9;
             transition: opacity 0.25s ease;
             pointer-events: none;
         }
         .card:hover::before { opacity: 1; }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 44px rgba(0,0,0,0.3);
+
+        /* Полупрозрачный круг-орнамент */
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            right: -50px; top: -50px;
+            opacity: 0.25;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .card:hover::after {
+            transform: scale(1.15);
+            opacity: 0.4;
         }
 
+        .card > * { position: relative; z-index: 1; }
+
         .card-icon {
-            font-size: 40px;
-            margin-bottom: 12px;
+            font-size: 38px;
+            margin-bottom: 10px;
             line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+        }
+        .card-type {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            width: fit-content;
         }
         .card-title {
             font-size: 20px;
             font-weight: 700;
             margin: 0 0 6px;
-            color: #1f4d2e;
+            color: #1f2d1f;
         }
         .card-desc {
             font-size: 14px;
-            color: #555;
-            line-height: 1.5;
+            color: #4a5a4a;
+            line-height: 1.45;
             flex: 1;
         }
         .card-arrow {
-            margin-top: 18px;
+            margin-top: 16px;
             font-size: 14px;
             font-weight: 600;
-            color: #2f6b3a;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -138,10 +165,35 @@
         .card-arrow span { transition: transform 0.2s ease; }
         .card:hover .card-arrow span { transform: translateX(6px); }
 
+        /* Индивидуальные стили карточек */
+        .card--serebryanyy::before {
+            background: linear-gradient(135deg, rgba(255,235,190,0.55), rgba(180,225,170,0.35) 60%, rgba(255,255,255,0.1));
+        }
+        .card--serebryanyy::after {
+            background: radial-gradient(circle, #e6c86b 0%, transparent 70%);
+        }
+        .card--serebryanyy .card-type {
+            background: #f3e7c0;
+            color: #8a6d1f;
+        }
+        .card--serebryanyy .card-arrow { color: #8a6d1f; }
+
+        .card--tepiliy::before {
+            background: linear-gradient(135deg, rgba(190,230,255,0.55), rgba(170,225,190,0.35) 60%, rgba(255,255,255,0.1));
+        }
+        .card--tepiliy::after {
+            background: radial-gradient(circle, #6bb5d8 0%, transparent 70%);
+        }
+        .card--tepiliy .card-type {
+            background: #d8ecf7;
+            color: #1f6b8a;
+        }
+        .card--tepiliy .card-arrow { color: #1f6b8a; }
+
         @media (max-width: 600px) {
             .header h1 { font-size: 26px; }
             .header p { font-size: 14px; }
-            .container { gap: 16px; }
+            .container { gap: 16px; grid-template-columns: 1fr; }
             .card { padding: 22px 20px 20px; }
             .card-title { font-size: 18px; }
             .card-desc { font-size: 13px; }
@@ -150,25 +202,27 @@
 </head>
 <body>
     <div class="header">
-        <div class="badge">Особо охраняемые зеленые территории</div>
-        <h1>🌿 Карты имущества ООЗТ</h1>
+        <div class="badge">Особо охраняемые природные территории</div>
+        <h1>🌿 Карты имущества ООПТ</h1>
         <p>Выберите территорию, чтобы открыть каталог и интерактивную карту</p>
     </div>
 
     <div class="container">
-        <a class="card" href="https://depkult-timofeev-sv.github.io/pp-serebryanyy-bor/catalog.html">
+        <a class="card card--serebryanyy" href="https://depkult-timofeev-sv.github.io/pp-serebryanyy-bor/catalog.html">
             <div class="card-icon">🌳</div>
-            <div class="card-title">Памятник природы «Серебряный Бор»</div>
+            <div class="card-type">Памятник природы</div>
+            <div class="card-title">«Серебряный Бор»</div>
+            <div class="card-desc">Природный парк «Серебряный Бор». Каталог имущества и интерактивная карта.</div>
             <div class="card-arrow">Открыть <span>→</span></div>
         </a>
 
-        <a class="card" href="https://depkult-timofeev-sv.github.io/iz-tepilih-stan/catalog.html">
+        <a class="card card--tepiliy" href="https://depkult-timofeev-sv.github.io/iz-tepilih-stan/catalog.html">
             <div class="card-icon">🌲</div>
-            <div class="card-title">Ландшафтный заказник «Тёплый Стан»</div>
+            <div class="card-type">Ландшафтный заказник</div>
+            <div class="card-title">«Тёплый Стан»</div>
+            <div class="card-desc">Ландшафтный заказник «Тёплый Стан». Каталог имущества и интерактивная карта.</div>
             <div class="card-arrow">Открыть <span>→</span></div>
         </a>
-
-        <!-- Добавляйте новые территории по аналогии -->
     </div>
 </body>
 </html>
