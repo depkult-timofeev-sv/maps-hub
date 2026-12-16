@@ -125,9 +125,20 @@
 
         .card-icon {
             font-size: 38px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             line-height: 1;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+        }
+        .card-type {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            width: fit-content;
         }
         .card-title {
             font-size: 20px;
@@ -144,12 +155,20 @@
         .card--serebryanyy::after {
             background: radial-gradient(circle, #e6c86b 0%, transparent 70%);
         }
+        .card--serebryanyy .card-type {
+            background: #f3e7c0;
+            color: #8a6d1f;
+        }
 
         .card--tepiliy::before {
             background: linear-gradient(135deg, rgba(190,230,255,0.55), rgba(170,225,190,0.35) 60%, rgba(255,255,255,0.1));
         }
         .card--tepiliy::after {
             background: radial-gradient(circle, #6bb5d8 0%, transparent 70%);
+        }
+        .card--tepiliy .card-type {
+            background: #d8ecf7;
+            color: #1f6b8a;
         }
 
         @media (max-width: 600px) {
@@ -171,11 +190,13 @@
     <div class="container">
         <a class="card card--serebryanyy" href="https://depkult-timofeev-sv.github.io/pp-serebryanyy-bor/catalog.html">
             <div class="card-icon">🌳</div>
+            <div class="card-type">Памятник природы</div>
             <div class="card-title">ПП «Серебряный Бор»</div>
         </a>
 
         <a class="card card--tepiliy" href="https://depkult-timofeev-sv.github.io/iz-tepilih-stan/catalog.html">
             <div class="card-icon">🌲</div>
+            <div class="card-type">Ландшафтный заказник</div>
             <div class="card-title">ЛЗ «Тёплый Стан»</div>
         </a>
     </div>
