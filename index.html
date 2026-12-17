@@ -67,50 +67,16 @@
             animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        /* --- Красивая строка организации --- */
+        /* --- Компактная строка организации сверху --- */
         .org-line {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 12.5px;
-            font-weight: 700;
-            letter-spacing: 1.6px;
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.95);
-            margin-bottom: 12px;
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: linear-gradient(
-                90deg,
-                rgba(255,255,255,0.04) 0%,
-                rgba(255,255,255,0.14) 50%,
-                rgba(255,255,255,0.04) 100%
-            );
-            border: 1px solid rgba(255,255,255,0.18);
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            position: relative;
-        }
-
-        /* Тонкие декоративные линии по бокам */
-        .org-line::before,
-        .org-line::after {
-            content: "";
-            width: 26px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75));
-            border-radius: 2px;
-        }
-        .org-line::after {
-            background: linear-gradient(270deg, transparent, rgba(255,255,255,0.75));
-        }
-
-        .org-line .org-dot {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: #c9f2c9;
-            box-shadow: 0 0 8px rgba(200, 255, 200, 0.9);
-            flex-shrink: 0;
+            color: rgba(234, 255, 234, 0.72);
+            margin-bottom: 10px;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.25);
         }
 
         .badge {
@@ -338,17 +304,7 @@
             .container { gap: 18px; grid-template-columns: 1fr; }
             .card { padding: 22px 20px 20px; }
             .card-title { font-size: 18px; }
-
-            .org-line {
-                font-size: 11px;
-                letter-spacing: 1px;
-                padding: 7px 12px;
-                gap: 8px;
-            }
-            .org-line::before,
-            .org-line::after {
-                width: 14px;
-            }
+            .org-line { font-size: 10px; letter-spacing: 1.2px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -363,11 +319,7 @@
     <div class="particles" id="particles" aria-hidden="true"></div>
 
     <div class="header">
-        <div class="org-line">
-            <span class="org-dot" aria-hidden="true"></span>
-            ГАУК г. Москвы «Парки Москвы»
-            <span class="org-dot" aria-hidden="true"></span>
-        </div>
+        <div class="org-line">ГАУК г. Москвы «Парки Москвы»</div>
         <div class="badge">Особо охраняемые зелёные территории</div>
         <h1><span class="leaf">🌿</span> Карты имущества</h1>
         <p>Выберите территорию, чтобы открыть каталог и интерактивную карту</p>
