@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="initial-scale=1,maximum-scale=1,width=device-width">
-    <title>Карты имущества</title>
+    <title>Карты имущества — Новый год</title>
     <style>
         * { box-sizing: border-box; }
         html, body {
@@ -14,10 +14,10 @@
         body {
             min-height: 100vh;
             background:
-                radial-gradient(circle at 15% 20%, rgba(120,200,120,0.35) 0%, transparent 40%),
-                radial-gradient(circle at 85% 15%, rgba(255,220,120,0.22) 0%, transparent 45%),
-                radial-gradient(circle at 50% 90%, rgba(60,120,80,0.45) 0%, transparent 55%),
-                linear-gradient(135deg, #1f4d2e 0%, #2f6b3a 45%, #3d7a4a 100%);
+                radial-gradient(circle at 20% 15%, rgba(120, 200, 160, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 80% 10%, rgba(255, 215, 120, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(30, 70, 50, 0.55) 0%, transparent 55%),
+                linear-gradient(135deg, #0f3a24 0%, #1d5a36 45%, #2e6d45 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -28,13 +28,14 @@
             overflow: hidden;
         }
 
+        /* Снежный фон */
         body::before {
             content: "";
             position: absolute; inset: 0;
             background-image:
-                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0 2px, transparent 3px),
-                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.06) 0 2px, transparent 3px),
-                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.05) 0 2px, transparent 3px);
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.11) 0 2px, transparent 3px),
+                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.08) 0 2px, transparent 3px),
+                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.06) 0 2px, transparent 3px);
             background-size: 120px 120px, 180px 180px, 220px 220px;
             pointer-events: none;
             z-index: 0;
@@ -44,10 +45,65 @@
             content: "";
             position: absolute; inset: 0;
             background:
-                radial-gradient(circle at 12% 18%, rgba(120, 220, 140, 0.18) 0%, transparent 28%),
+                radial-gradient(circle at 12% 18%, rgba(160, 255, 190, 0.16) 0%, transparent 28%),
                 radial-gradient(circle at 88% 82%, rgba(255, 220, 120, 0.14) 0%, transparent 30%);
             pointer-events: none;
             z-index: 0;
+        }
+
+        /* Гирлянда */
+        .garland {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 80px;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+        .garland::before {
+            content: "";
+            position: absolute;
+            top: 18px; left: -5%;
+            width: 110%;
+            height: 38px;
+            border-bottom: 3px solid rgba(255, 220, 150, 0.28);
+            border-radius: 0 0 50% 50%;
+        }
+        .garland-lights {
+            position: absolute;
+            top: 18px; left: 0; right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 5%;
+        }
+        .garland-lights span {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #fff6c0;
+            box-shadow: 0 0 12px 4px rgba(255, 230, 140, 0.85);
+            animation: blink 2.4s ease-in-out infinite;
+        }
+        .garland-lights span:nth-child(2) { animation-delay: .3s; background: #ffd0d0; box-shadow: 0 0 12px 4px rgba(255, 170, 170, .8); }
+        .garland-lights span:nth-child(3) { animation-delay: .6s; background: #d0f0ff; box-shadow: 0 0 12px 4px rgba(150, 220, 255, .85); }
+        .garland-lights span:nth-child(4) { animation-delay: .9s; background: #fff6c0; box-shadow: 0 0 12px 4px rgba(255, 230, 140, .85); }
+        .garland-lights span:nth-child(5) { animation-delay: 1.2s; background: #ffd0d0; box-shadow: 0 0 12px 4px rgba(255, 170, 170, .8); }
+        .garland-lights span:nth-child(6) { animation-delay: 1.5s; background: #d0f0ff; box-shadow: 0 0 12px 4px rgba(150, 220, 255, .85); }
+
+        /* Снег */
+        .snow {
+            position: absolute; inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .flake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+            user-select: none;
+            animation: fall linear infinite;
+            will-change: transform;
         }
 
         .particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -67,7 +123,6 @@
             animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        /* --- Строка организации: заметная, но элегантная --- */
         .org-line {
             display: inline-block;
             font-size: 14px;
@@ -79,7 +134,6 @@
             text-shadow: 0 2px 12px rgba(0,0,0,0.35);
         }
 
-        /* --- Премиальная плашка «Особо охраняемые...» --- */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -92,14 +146,15 @@
             color: #f0fff0;
             background: linear-gradient(
                 180deg,
-                rgba(255,255,255,0.16) 0%,
+                rgba(255,255,255,0.18) 0%,
                 rgba(255,255,255,0.08) 100%
             );
-            border: 1px solid rgba(255,255,255,0.38);
+            border: 1px solid rgba(255, 240, 180, 0.45);
             border-radius: 999px;
             box-shadow:
                 inset 0 1px 0 rgba(255,255,255,0.25),
-                0 6px 20px rgba(0,0,0,0.18);
+                0 6px 20px rgba(0,0,0,0.18),
+                0 0 18px rgba(255, 230, 140, 0.18);
             margin-bottom: 18px;
             text-shadow: 0 1px 4px rgba(0,0,0,0.25);
             position: relative;
@@ -111,8 +166,8 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #b7f5b7;
-            box-shadow: 0 0 10px rgba(183, 245, 183, 0.9);
+            background: #ffe9a8;
+            box-shadow: 0 0 10px rgba(255, 233, 168, 0.95);
             flex-shrink: 0;
         }
 
@@ -120,10 +175,10 @@
             transform: translateY(-2px);
             background: linear-gradient(
                 180deg,
-                rgba(255,255,255,0.22) 0%,
+                rgba(255,255,255,0.24) 0%,
                 rgba(255,255,255,0.12) 100%
             );
-            border-color: rgba(255,255,255,0.55);
+            border-color: rgba(255, 240, 180, 0.7);
         }
 
         .header h1 {
@@ -132,10 +187,19 @@
             margin: 0 0 12px;
             letter-spacing: -0.5px;
             text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .header h1 .leaf {
             display: inline-block;
             animation: sway 3s ease-in-out infinite;
+        }
+        .header h1 .tree {
+            display: inline-block;
+            animation: treeBounce 2.8s ease-in-out infinite;
         }
         .header p {
             font-size: 15px;
@@ -173,7 +237,7 @@
 
         .card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 22px 46px rgba(0,0,0,0.32);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 30px rgba(255, 230, 140, 0.18);
         }
 
         .card::before {
@@ -271,7 +335,7 @@
 
         /* Индивидуальные стили карточек */
         .card--serebryanyy::before {
-            background: linear-gradient(135deg, rgba(255,235,190,0.6), rgba(180,225,170,0.4) 60%, rgba(255,255,255,0.15));
+            background: linear-gradient(135deg, rgba(255,240,200,0.7), rgba(190,230,180,0.45) 60%, rgba(255,255,255,0.15));
         }
         .card--serebryanyy::after {
             background: radial-gradient(circle, #e6c86b 0%, transparent 70%);
@@ -281,11 +345,11 @@
             color: #8a6d1f;
         }
         .card--serebryanyy:hover {
-            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(230, 200, 107, 0.3);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 30px rgba(230, 200, 107, 0.32);
         }
 
         .card--tepiliy::before {
-            background: linear-gradient(135deg, rgba(190,230,255,0.6), rgba(170,225,190,0.4) 60%, rgba(255,255,255,0.15));
+            background: linear-gradient(135deg, rgba(200,235,255,0.7), rgba(180,230,200,0.45) 60%, rgba(255,255,255,0.15));
         }
         .card--tepiliy::after {
             background: radial-gradient(circle, #6bb5d8 0%, transparent 70%);
@@ -295,12 +359,11 @@
             color: #1f6b8a;
         }
         .card--tepiliy:hover {
-            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(107, 181, 216, 0.3);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 30px rgba(107, 181, 216, 0.32);
         }
 
-        /* Тропарёвский — сиренево-фиолетовый акцент */
         .card--troparevo::before {
-            background: linear-gradient(135deg, rgba(230,215,255,0.6), rgba(190,210,240,0.4) 60%, rgba(255,255,255,0.15));
+            background: linear-gradient(135deg, rgba(235,220,255,0.7), rgba(200,215,245,0.45) 60%, rgba(255,255,255,0.15));
         }
         .card--troparevo::after {
             background: radial-gradient(circle, #9b7fd4 0%, transparent 70%);
@@ -310,7 +373,7 @@
             color: #5b3f8f;
         }
         .card--troparevo:hover {
-            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(155, 127, 212, 0.35);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 30px rgba(155, 127, 212, 0.35);
         }
 
         @keyframes fadeUp {
@@ -320,6 +383,20 @@
         @keyframes sway {
             0%, 100% { transform: rotate(-6deg); }
             50% { transform: rotate(6deg); }
+        }
+        @keyframes treeBounce {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0.55; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        @keyframes fall {
+            0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translate3d(20px, 105vh, 0) rotate(360deg); opacity: 0; }
         }
         @keyframes floatParticle {
             0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
@@ -347,12 +424,23 @@
     </style>
 </head>
 <body>
+    <!-- Гирлянда -->
+    <div class="garland" aria-hidden="true">
+        <div class="garland-lights">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- Снегопад -->
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <!-- Частицы -->
     <div class="particles" id="particles" aria-hidden="true"></div>
 
     <div class="header">
         <div class="org-line">ГАУК г. Москвы «Парки Москвы»</div>
         <div class="badge">Особо охраняемые зелёные территории</div>
-        <h1><span class="leaf">🌿</span> Карты имущества</h1>
+        <h1><span class="tree">🎄</span> Карты имущества <span class="leaf">🌿</span></h1>
         <p>Выберите территорию, чтобы открыть каталог и интерактивную карту</p>
     </div>
 
@@ -375,7 +463,6 @@
             </span>
         </a>
 
-        <!-- Новый: ЛЗ «Тропарёвский» -->
         <a class="card card--troparevo" href="https://depkult-timofeev-sv.github.io/lz-troparevscii/">
             <div class="card-icon">🌾</div>
             <div class="card-type">Ландшафтный заказник</div>
@@ -387,6 +474,22 @@
     </div>
 
     <script>
+        // Снегопад
+        const snowContainer = document.getElementById('snow');
+        const snowSymbols = ['❄', '❅', '❆', '•', '·'];
+        for (let i = 0; i < 46; i++) {
+            const flake = document.createElement('span');
+            flake.classList.add('flake');
+            flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+            flake.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            flake.style.animationDelay = (Math.random() * -20) + 's';
+            flake.style.opacity = Math.random() * 0.6 + 0.35;
+            snowContainer.appendChild(flake);
+        }
+
+        // Частицы
         const particlesContainer = document.getElementById('particles');
         for (let i = 0; i < 6; i++) {
             const p = document.createElement('div');
