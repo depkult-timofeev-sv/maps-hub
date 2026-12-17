@@ -13,7 +13,6 @@
 
         body {
             min-height: 100vh;
-            /* Лёгкий многослойный фон без blur-фильтров */
             background:
                 radial-gradient(circle at 15% 20%, rgba(120,200,120,0.35) 0%, transparent 40%),
                 radial-gradient(circle at 85% 15%, rgba(255,220,120,0.22) 0%, transparent 45%),
@@ -29,7 +28,6 @@
             overflow: hidden;
         }
 
-        /* Точечный паттерн — статичный, без анимации */
         body::before {
             content: "";
             position: absolute; inset: 0;
@@ -42,7 +40,6 @@
             z-index: 0;
         }
 
-        /* Статичные мягкие световые пятна вместо тяжёлых blur-сфер */
         body::after {
             content: "";
             position: absolute; inset: 0;
@@ -53,7 +50,6 @@
             z-index: 0;
         }
 
-        /* Светлячки — мало, без box-shadow, только transform/opacity */
         .particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
         .particle {
             position: absolute;
@@ -259,6 +255,21 @@
             box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(107, 181, 216, 0.3);
         }
 
+        /* Тропарёвский — сиренево-фиолетовый акцент */
+        .card--troparevo::before {
+            background: linear-gradient(135deg, rgba(230,215,255,0.6), rgba(190,210,240,0.4) 60%, rgba(255,255,255,0.15));
+        }
+        .card--troparevo::after {
+            background: radial-gradient(circle, #9b7fd4 0%, transparent 70%);
+        }
+        .card--troparevo .card-type {
+            background: #e8defa;
+            color: #5b3f8f;
+        }
+        .card--troparevo:hover {
+            box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 28px rgba(155, 127, 212, 0.35);
+        }
+
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -305,9 +316,7 @@
             <div class="card-type">Памятник природы</div>
             <div class="card-title">«Серебряный Бор»</div>
             <span class="card-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
         </a>
 
@@ -316,15 +325,22 @@
             <div class="card-type">Ландшафтный заказник</div>
             <div class="card-title">«Тёплый Стан»</div>
             <span class="card-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+        </a>
+
+        <!-- Новый: ЛЗ «Тропарёвский» -->
+        <a class="card card--troparevo" href="https://depkult-timofeev-sv.github.io/lz-troparevskiy/catalog.html">
+            <div class="card-icon">🌾</div>
+            <div class="card-type">Ландшафтный заказник</div>
+            <div class="card-title">«Тропарёвский»</div>
+            <span class="card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
         </a>
     </div>
 
     <script>
-        // Всего 6 светлячков, без box-shadow, только transform/opacity
         const particlesContainer = document.getElementById('particles');
         for (let i = 0; i < 6; i++) {
             const p = document.createElement('div');
