@@ -301,25 +301,41 @@
         }
 
         .org {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 10px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    color: #eaffea;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    backdrop-filter: blur(4px);
+}
+.org .org-icon {
+    font-size: 14px;
+    line-height: 1;
+}
 }
     </style>
 </head>
 <body>
     <div class="particles" id="particles" aria-hidden="true"></div>
 
-    <div class="header">
-    <div class="org">ГАУК г. Москвы «Парки Москвы»</div>
+   <div class="header">
+    <div class="org">
+        <span class="org-icon">🌿</span>
+        ГАУК г. Москвы «Парки Москвы»
+    </div>
     <div class="badge">Особо охраняемые зелёные территории</div>
     <h1><span class="leaf">🌿</span> Карты имущества</h1>
-        <p>Выберите территорию, чтобы открыть каталог и интерактивную карту</p>
-    </div>
+    <p>Выберите территорию, чтобы открыть каталог и интерактивную карту</p>
+</div>
 
     <div class="container">
         <a class="card card--serebryanyy" href="https://depkult-timofeev-sv.github.io/pp-serebryanyy-bor/catalog.html">
