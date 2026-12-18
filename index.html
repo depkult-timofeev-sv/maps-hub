@@ -115,7 +115,6 @@
             animation: floatParticle linear infinite;
         }
 
-        /* Дата и время — правый верхний угол */
         .datetime {
             position: absolute;
             top: 24px;
@@ -488,7 +487,6 @@
     <div class="snow" id="snow" aria-hidden="true"></div>
     <div class="particles" id="particles" aria-hidden="true"></div>
 
-    <!-- Дата и время в правом верхнем углу -->
     <div class="datetime" aria-live="polite">
         <span class="clock-icon" aria-hidden="true">🕒</span>
         <span class="date-part" id="datePart">—</span>
@@ -534,7 +532,7 @@
     <script>
         function updateDateTime() {
             const now = new Date();
-            const dateOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+            const dateOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
             const dateStr = new Intl.DateTimeFormat('ru-RU', dateOptions).format(now);
             const timeStr = now.toLocaleTimeString('ru-RU', {
                 hour: '2-digit',
