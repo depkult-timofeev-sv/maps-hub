@@ -14,10 +14,10 @@
         body {
             min-height: 100vh;
             background:
-                radial-gradient(circle at 20% 15%, rgba(120, 200, 160, 0.28) 0%, transparent 42%),
-                radial-gradient(circle at 80% 10%, rgba(255, 215, 120, 0.22) 0%, transparent 45%),
-                radial-gradient(circle at 50% 95%, rgba(30, 70, 50, 0.55) 0%, transparent 55%),
-                linear-gradient(135deg, #0f3a24 0%, #1d5a36 45%, #2e6d45 100%);
+                radial-gradient(circle at 20% 15%, var(--glow-1) 0%, transparent 42%),
+                radial-gradient(circle at 80% 10%, var(--glow-2) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, var(--glow-3) 0%, transparent 55%),
+                linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -27,6 +27,60 @@
             position: relative;
             overflow-x: hidden;
             overflow-y: auto;
+            transition: background 1.2s ease;
+        }
+
+        /* Темы по времени суток */
+        body[data-theme="morning"] {
+            --bg-1: #1d4d3a;
+            --bg-2: #2e6b4a;
+            --bg-3: #5a8f63;
+            --glow-1: rgba(255, 230, 170, 0.28);
+            --glow-2: rgba(190, 255, 210, 0.22);
+            --glow-3: rgba(40, 90, 60, 0.45);
+            --flake-color: rgba(255, 250, 235, 0.85);
+            --datetime-bg-1: rgba(255,255,255,0.15);
+            --datetime-bg-2: rgba(255,255,255,0.06);
+            --datetime-border: rgba(255, 240, 190, 0.45);
+        }
+
+        body[data-theme="day"] {
+            --bg-1: #0f3a24;
+            --bg-2: #1d5a36;
+            --bg-3: #2e6d45;
+            --glow-1: rgba(120, 200, 160, 0.28);
+            --glow-2: rgba(255, 215, 120, 0.22);
+            --glow-3: rgba(30, 70, 50, 0.55);
+            --flake-color: rgba(255,255,255,0.85);
+            --datetime-bg-1: rgba(255,255,255,0.14);
+            --datetime-bg-2: rgba(255,255,255,0.06);
+            --datetime-border: rgba(255, 235, 170, 0.38);
+        }
+
+        body[data-theme="evening"] {
+            --bg-1: #173323;
+            --bg-2: #284a36;
+            --bg-3: #3b5c46;
+            --glow-1: rgba(255, 170, 120, 0.24);
+            --glow-2: rgba(255, 205, 140, 0.18);
+            --glow-3: rgba(20, 45, 30, 0.6);
+            --flake-color: rgba(255, 245, 230, 0.85);
+            --datetime-bg-1: rgba(255,245,225,0.15);
+            --datetime-bg-2: rgba(255,245,225,0.06);
+            --datetime-border: rgba(255, 220, 170, 0.48);
+        }
+
+        body[data-theme="night"] {
+            --bg-1: #081c12;
+            --bg-2: #102e1e;
+            --bg-3: #1b3d2b;
+            --glow-1: rgba(120, 150, 190, 0.20);
+            --glow-2: rgba(150, 180, 255, 0.16);
+            --glow-3: rgba(5, 20, 12, 0.7);
+            --flake-color: rgba(225, 240, 255, 0.85);
+            --datetime-bg-1: rgba(210,230,255,0.12);
+            --datetime-bg-2: rgba(210,230,255,0.05);
+            --datetime-border: rgba(190, 220, 255, 0.38);
         }
 
         body::before {
@@ -45,10 +99,11 @@
             content: "";
             position: absolute; inset: 0;
             background:
-                radial-gradient(circle at 12% 18%, rgba(160, 255, 190, 0.16) 0%, transparent 28%),
-                radial-gradient(circle at 88% 82%, rgba(255, 220, 120, 0.14) 0%, transparent 30%);
+                radial-gradient(circle at 12% 18%, var(--glow-1) 0%, transparent 28%),
+                radial-gradient(circle at 88% 82%, var(--glow-2) 0%, transparent 30%);
             pointer-events: none;
             z-index: 0;
+            transition: background 1.2s ease;
         }
 
         .garland {
@@ -99,11 +154,12 @@
         .flake {
             position: absolute;
             top: -10px;
-            color: rgba(255,255,255,0.85);
+            color: var(--flake-color);
             font-size: 14px;
             user-select: none;
             animation: fall linear infinite;
             will-change: transform;
+            transition: color 1.2s ease;
         }
 
         .particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -127,8 +183,8 @@
             font-weight: 600;
             letter-spacing: 0.4px;
             color: #fff9e6;
-            background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
-            border: 1px solid rgba(255, 235, 170, 0.38);
+            background: linear-gradient(180deg, var(--datetime-bg-1), var(--datetime-bg-2));
+            border: 1px solid var(--datetime-border);
             border-radius: 999px;
             box-shadow:
                 inset 0 1px 0 rgba(255,255,255,0.2),
@@ -138,6 +194,7 @@
             backdrop-filter: blur(4px);
             z-index: 4;
             white-space: nowrap;
+            transition: background 1.2s ease, border-color 1.2s ease;
         }
         .datetime .clock-icon {
             font-size: 16px;
@@ -477,7 +534,7 @@
         }
     </style>
 </head>
-<body>
+<body data-theme="day">
     <div class="garland" aria-hidden="true">
         <div class="garland-lights">
             <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -530,8 +587,20 @@
     </div>
 
     <script>
-        function updateDateTime() {
+        function getThemeByHour(hour) {
+            if (hour >= 5 && hour < 11) return 'morning';
+            if (hour >= 11 && hour < 17) return 'day';
+            if (hour >= 17 && hour < 22) return 'evening';
+            return 'night';
+        }
+
+        function updateDateTimeAndTheme() {
             const now = new Date();
+            const theme = getThemeByHour(now.getHours());
+            if (document.body.dataset.theme !== theme) {
+                document.body.dataset.theme = theme;
+            }
+
             const dateOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
             const dateStr = new Intl.DateTimeFormat('ru-RU', dateOptions).format(now);
             const timeStr = now.toLocaleTimeString('ru-RU', {
@@ -542,8 +611,9 @@
             document.getElementById('datePart').textContent = dateStr;
             document.getElementById('timePart').textContent = timeStr;
         }
-        updateDateTime();
-        setInterval(updateDateTime, 1000);
+
+        updateDateTimeAndTheme();
+        setInterval(updateDateTimeAndTheme, 1000);
 
         const snowContainer = document.getElementById('snow');
         const snowSymbols = ['❄', '❅', '❆', '•', '·'];
