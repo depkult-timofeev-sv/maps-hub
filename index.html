@@ -30,7 +30,6 @@
             transition: background 1.2s ease;
         }
 
-        /* Темы по времени суток */
         body[data-theme="morning"] {
             --bg-1: #1d4d3a;
             --bg-2: #2e6b4a;
@@ -470,6 +469,76 @@
             box-shadow: 0 22px 46px rgba(0,0,0,0.32), 0 0 30px rgba(155, 127, 212, 0.35);
         }
 
+        /* Новые территории — в разработке */
+        .card--wip {
+            cursor: default;
+            filter: saturate(0.85);
+            opacity: 0.92;
+        }
+        .card--wip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.26);
+        }
+        .card--wip:hover .card-icon {
+            transform: scale(1.08) translateY(-2px) rotate(-2deg);
+        }
+        .card--wip:hover .card-arrow {
+            opacity: 0;
+            transform: translateX(-8px);
+        }
+        .card--wip .card-type {
+            background: rgba(31, 45, 31, 0.12);
+            color: #3a4a3a;
+        }
+        .card--wip .card-title {
+            color: #2a3a2a;
+        }
+        .card-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #8a5a1f;
+            background: #fff2d6;
+            border: 1px dashed rgba(180, 130, 40, 0.55);
+            padding: 4px 10px;
+            border-radius: 999px;
+            width: fit-content;
+        }
+        .card-status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #e0a030;
+            box-shadow: 0 0 8px rgba(224, 160, 48, 0.8);
+        }
+
+        .card--zhulebino::before {
+            background: linear-gradient(135deg, rgba(255,235,210,0.65), rgba(210,225,190,0.45) 60%, rgba(255,255,255,0.15));
+        }
+        .card--zhulebino::after {
+            background: radial-gradient(circle, #d9a85a 0%, transparent 70%);
+        }
+
+        .card--moskvoretsky::before {
+            background: linear-gradient(135deg, rgba(210,235,255,0.65), rgba(190,220,235,0.45) 60%, rgba(255,255,255,0.15));
+        }
+        .card--moskvoretsky::after {
+            background: radial-gradient(circle, #6fa9c9 0%, transparent 70%);
+        }
+
+        .card--bitsevsky::before {
+            background: linear-gradient(135deg, rgba(220,240,210,0.65), rgba(190,225,190,0.45) 60%, rgba(255,255,255,0.15));
+        }
+        .card--bitsevsky::after {
+            background: radial-gradient(circle, #6aa86a 0%, transparent 70%);
+        }
+
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -558,6 +627,7 @@
     </div>
 
     <div class="container">
+        <!-- Активные -->
         <a class="card card--serebryanyy" href="https://depkult-timofeev-sv.github.io/pp-serebryanyy-bor/catalog.html">
             <div class="card-icon">🌳</div>
             <div class="card-type">Памятник природы</div>
@@ -584,6 +654,28 @@
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
         </a>
+
+        <!-- Новые: в разработке -->
+        <div class="card card--wip card--zhulebino" aria-disabled="true">
+            <div class="card-icon">🌿</div>
+            <div class="card-type">Природный заказник</div>
+            <div class="card-title">«Жулебинский»</div>
+            <div class="card-status">В разработке</div>
+        </div>
+
+        <div class="card card--wip card--moskvoretsky" aria-disabled="true">
+            <div class="card-icon">🏞️</div>
+            <div class="card-type">Природно-исторический парк</div>
+            <div class="card-title">«Москворецкий»</div>
+            <div class="card-status">В разработке</div>
+        </div>
+
+        <div class="card card--wip card--bitsevsky" aria-disabled="true">
+            <div class="card-icon">🌲</div>
+            <div class="card-type">Природно-исторический парк</div>
+            <div class="card-title">«Битцевский лес»</div>
+            <div class="card-status">В разработке</div>
+        </div>
     </div>
 
     <script>
