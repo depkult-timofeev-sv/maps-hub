@@ -24,8 +24,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            padding: 22px 16px 28px;
+            justify-content: center;
+            padding: 28px 24px 32px;
             color: #fff;
             position: relative;
             overflow-x: hidden;
@@ -33,7 +33,6 @@
             transition: background 1.2s ease;
         }
 
-        /* Живые световые пятна */
         .bg-aurora {
             position: fixed;
             inset: -20%;
@@ -57,7 +56,6 @@
             opacity: 0.7;
         }
 
-        /* Дымка */
         .bg-mist {
             position: fixed;
             inset: 0;
@@ -146,9 +144,9 @@
         .garland {
             position: relative;
             width: 100%;
-            max-width: 900px;
-            height: 28px;
-            margin: 0 auto 4px;
+            max-width: 1160px;
+            height: 34px;
+            margin: 0 auto 8px;
             pointer-events: none;
             z-index: 3;
             flex-shrink: 0;
@@ -156,31 +154,31 @@
         .garland::before {
             content: "";
             position: absolute;
-            top: 4px; left: 0;
+            top: 6px; left: 0;
             width: 100%;
-            height: 18px;
+            height: 22px;
             border-bottom: 2px solid rgba(255, 220, 150, 0.32);
             border-radius: 0 0 50% 50%;
         }
         .garland-lights {
             position: absolute;
-            top: 4px; left: 0; right: 0;
+            top: 6px; left: 0; right: 0;
             display: flex;
             justify-content: space-around;
             padding: 0 4%;
         }
         .garland-lights span {
-            width: 8px; height: 8px;
+            width: 10px; height: 10px;
             border-radius: 50%;
             background: #fff6c0;
-            box-shadow: 0 0 10px 3px rgba(255, 230, 140, 0.85);
+            box-shadow: 0 0 12px 4px rgba(255, 230, 140, 0.85);
             animation: blink 2.4s ease-in-out infinite;
         }
-        .garland-lights span:nth-child(2) { animation-delay: .3s; background: #ffd0d0; box-shadow: 0 0 10px 3px rgba(255, 170, 170, .8); }
-        .garland-lights span:nth-child(3) { animation-delay: .6s; background: #d0f0ff; box-shadow: 0 0 10px 3px rgba(150, 220, 255, .85); }
-        .garland-lights span:nth-child(4) { animation-delay: .9s; background: #fff6c0; box-shadow: 0 0 10px 3px rgba(255, 230, 140, .85); }
-        .garland-lights span:nth-child(5) { animation-delay: 1.2s; background: #ffd0d0; box-shadow: 0 0 10px 3px rgba(255, 170, 170, .8); }
-        .garland-lights span:nth-child(6) { animation-delay: 1.5s; background: #d0f0ff; box-shadow: 0 0 10px 3px rgba(150, 220, 255, .85); }
+        .garland-lights span:nth-child(2) { animation-delay: .3s; background: #ffd0d0; box-shadow: 0 0 12px 4px rgba(255, 170, 170, .8); }
+        .garland-lights span:nth-child(3) { animation-delay: .6s; background: #d0f0ff; box-shadow: 0 0 12px 4px rgba(150, 220, 255, .85); }
+        .garland-lights span:nth-child(4) { animation-delay: .9s; background: #fff6c0; box-shadow: 0 0 12px 4px rgba(255, 230, 140, .85); }
+        .garland-lights span:nth-child(5) { animation-delay: 1.2s; background: #ffd0d0; box-shadow: 0 0 12px 4px rgba(255, 170, 170, .8); }
+        .garland-lights span:nth-child(6) { animation-delay: 1.5s; background: #d0f0ff; box-shadow: 0 0 12px 4px rgba(150, 220, 255, .85); }
 
         .snow {
             position: absolute; inset: 0;
@@ -193,7 +191,7 @@
             position: absolute;
             top: -10px;
             color: var(--flake-color);
-            font-size: 14px;
+            font-size: 16px;
             user-select: none;
             animation: fall linear infinite;
             will-change: transform;
@@ -209,14 +207,13 @@
             animation: floatParticle linear infinite;
         }
 
-        /* Светлячки */
         .firefly {
             position: absolute;
-            width: 4px;
-            height: 4px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
             background: rgba(255, 245, 180, 0.9);
-            box-shadow: 0 0 10px 3px rgba(255, 235, 150, 0.55);
+            box-shadow: 0 0 12px 4px rgba(255, 235, 150, 0.55);
             pointer-events: none;
             z-index: 1;
             will-change: transform, opacity;
@@ -225,13 +222,13 @@
 
         .datetime {
             position: absolute;
-            top: 16px;
-            right: 20px;
+            top: 20px;
+            right: 24px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            font-size: 13px;
+            gap: 10px;
+            padding: 8px 18px;
+            font-size: 15px;
             font-weight: 600;
             letter-spacing: 0.4px;
             color: #fff9e6;
@@ -249,7 +246,7 @@
             transition: background 1.2s ease, border-color 1.2s ease;
         }
         .datetime .clock-icon {
-            font-size: 15px;
+            font-size: 17px;
             line-height: 1;
             animation: pulseSoft 2.6s ease-in-out infinite;
         }
@@ -264,7 +261,7 @@
 
         .header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 28px;
             position: relative;
             z-index: 2;
             animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -272,23 +269,23 @@
 
         .org-line {
             display: inline-block;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: 1.3px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #f4fff4;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             text-shadow: 0 2px 12px rgba(0,0,0,0.35);
         }
 
         .badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 5px 14px;
-            font-size: 11px;
+            gap: 10px;
+            padding: 7px 18px;
+            font-size: 13px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.1px;
             text-transform: uppercase;
             color: #f0fff0;
             background: linear-gradient(
@@ -302,7 +299,7 @@
                 inset 0 1px 0 rgba(255,255,255,0.25),
                 0 6px 20px rgba(0,0,0,0.18),
                 0 0 18px rgba(255, 230, 140, 0.18);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
             text-shadow: 0 1px 4px rgba(0,0,0,0.25);
             position: relative;
             transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
@@ -310,8 +307,8 @@
 
         .badge::before {
             content: "";
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: #ffe9a8;
             box-shadow: 0 0 10px rgba(255, 233, 168, 0.95);
@@ -329,15 +326,15 @@
         }
 
         .header h1 {
-            font-size: clamp(24px, 3.4vw, 34px);
+            font-size: clamp(28px, 3.8vw, 44px);
             font-weight: 800;
-            margin: 0 0 8px;
+            margin: 0 0 10px;
             letter-spacing: -0.5px;
             text-shadow: 0 4px 18px rgba(0,0,0,0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
         .header h1 .leaf {
@@ -349,7 +346,7 @@
             animation: treeBounce 2.8s ease-in-out infinite;
         }
         .header p {
-            font-size: 14px;
+            font-size: 16px;
             margin: 0;
             opacity: 0.92;
             text-shadow: 0 2px 8px rgba(0,0,0,0.3);
@@ -357,29 +354,30 @@
 
         .container {
             width: 100%;
-            max-width: 760px;
+            max-width: 1160px;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
+            gap: 24px;
             position: relative;
             z-index: 2;
         }
 
         .card {
-            border-radius: 20px;
-            padding: 20px 22px 18px;
+            border-radius: 24px;
+            padding: 28px 28px 24px;
             text-decoration: none;
             color: #222;
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+            box-shadow: 0 14px 34px rgba(0,0,0,0.22);
             transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
                         box-shadow 0.28s ease;
             background: #fff;
             will-change: transform;
             animation: cardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+            min-height: 190px;
         }
 
         .card:nth-child(1) { animation-delay: 0.05s; }
@@ -390,8 +388,8 @@
         .card:nth-child(6) { animation-delay: 0.40s; }
 
         .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 38px rgba(0,0,0,0.3), 0 0 26px rgba(255, 230, 140, 0.18);
+            transform: translateY(-5px);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.32), 0 0 34px rgba(255, 230, 140, 0.2);
         }
 
         .card::before {
@@ -407,9 +405,9 @@
         .card::after {
             content: "";
             position: absolute;
-            width: 150px; height: 150px;
+            width: 190px; height: 190px;
             border-radius: 50%;
-            right: -50px; top: -50px;
+            right: -60px; top: -60px;
             opacity: 0.25;
             transition: transform 0.35s ease, opacity 0.35s ease;
             pointer-events: none;
@@ -423,8 +421,8 @@
         .card > * { position: relative; z-index: 1; }
 
         .card-icon {
-            font-size: 36px;
-            margin-bottom: 8px;
+            font-size: 52px;
+            margin-bottom: 12px;
             line-height: 1;
             display: inline-block;
             width: fit-content;
@@ -440,7 +438,7 @@
         .card:nth-child(6) .card-icon { animation-delay: 2.5s; }
 
         .card:hover .card-icon {
-            transform: scale(1.15) translateY(-3px) rotate(-4deg);
+            transform: scale(1.15) translateY(-4px) rotate(-4deg);
         }
         .card:active .card-icon {
             transform: scale(0.96) translateY(1px);
@@ -448,13 +446,13 @@
 
         .card-type {
             display: inline-block;
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
             text-transform: uppercase;
-            padding: 3px 9px;
+            padding: 5px 12px;
             border-radius: 999px;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             width: fit-content;
             transition: transform 0.25s ease;
         }
@@ -463,20 +461,20 @@
         }
 
         .card-title {
-            font-size: 20px;
+            font-size: 26px;
             font-weight: 800;
             margin: 0;
             color: #1f2d1f;
             line-height: 1.25;
-            letter-spacing: -0.2px;
+            letter-spacing: -0.3px;
         }
 
         .card-arrow {
             position: absolute;
-            bottom: 18px;
-            right: 18px;
-            width: 32px;
-            height: 32px;
+            bottom: 24px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: rgba(31, 45, 31, 0.08);
             display: flex;
@@ -488,7 +486,7 @@
             z-index: 1;
         }
         .card-arrow svg {
-            width: 14px; height: 14px;
+            width: 18px; height: 18px;
             stroke: #1f2d1f;
             stroke-width: 2.5;
             fill: none;
@@ -510,7 +508,7 @@
             color: #8a6d1f;
         }
         .card--serebryanyy:hover {
-            box-shadow: 0 18px 38px rgba(0,0,0,0.3), 0 0 26px rgba(230, 200, 107, 0.32);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.32), 0 0 34px rgba(230, 200, 107, 0.34);
         }
 
         .card--tepiliy::before {
@@ -524,7 +522,7 @@
             color: #1f6b8a;
         }
         .card--tepiliy:hover {
-            box-shadow: 0 18px 38px rgba(0,0,0,0.3), 0 0 26px rgba(107, 181, 216, 0.32);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.32), 0 0 34px rgba(107, 181, 216, 0.34);
         }
 
         .card--troparevo::before {
@@ -538,7 +536,7 @@
             color: #5b3f8f;
         }
         .card--troparevo:hover {
-            box-shadow: 0 18px 38px rgba(0,0,0,0.3), 0 0 26px rgba(155, 127, 212, 0.35);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.32), 0 0 34px rgba(155, 127, 212, 0.36);
         }
 
         .card--wip {
@@ -548,7 +546,7 @@
         }
         .card--wip:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.24);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.25);
         }
         .card--wip:hover .card-icon {
             transform: scale(1.08) translateY(-2px) rotate(-2deg);
@@ -567,24 +565,24 @@
         .card-status {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            font-size: 10px;
+            gap: 7px;
+            margin-top: 12px;
+            font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
             color: #8a5a1f;
             background: #fff2d6;
             border: 1px dashed rgba(180, 130, 40, 0.55);
-            padding: 3px 9px;
+            padding: 4px 12px;
             border-radius: 999px;
             width: fit-content;
             animation: statusPulse 2.8s ease-in-out infinite;
         }
         .card-status::before {
             content: "";
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: #e0a030;
             box-shadow: 0 0 8px rgba(224, 160, 48, 0.8);
@@ -678,6 +676,13 @@
         @keyframes fireflyGlow {
             0%, 100% { box-shadow: 0 0 8px 2px rgba(255, 235, 150, 0.45); }
             50% { box-shadow: 0 0 16px 5px rgba(255, 235, 150, 0.85); }
+        }
+
+        @media (max-width: 900px) {
+            .container { max-width: 760px; gap: 18px; }
+            .card { min-height: 160px; padding: 24px 22px 20px; }
+            .card-icon { font-size: 44px; }
+            .card-title { font-size: 22px; }
         }
 
         @media (max-width: 600px) {
@@ -878,9 +883,7 @@
             particlesContainer.appendChild(p);
         }
 
-        // Светлячки
-        const bg = document.querySelector('.bg-aurora');
-        if (bg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             for (let i = 0; i < 12; i++) {
                 const f = document.createElement('div');
                 f.classList.add('firefly');
