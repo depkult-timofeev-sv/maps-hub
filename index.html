@@ -33,23 +33,6 @@
             transition: background 1.2s ease;
         }
 
-        /* Статичные световые пятна (без анимации) */
-        .bg-aurora {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 30% 30%, rgba(120, 255, 180, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 70% 60%, rgba(255, 220, 130, 0.10) 0%, transparent 48%),
-                radial-gradient(circle at 50% 80%, rgba(120, 180, 255, 0.08) 0%, transparent 46%);
-        }
-        .bg-aurora--2 {
-            background:
-                radial-gradient(circle at 65% 25%, rgba(180, 140, 255, 0.10) 0%, transparent 42%),
-                radial-gradient(circle at 25% 75%, rgba(120, 220, 255, 0.08) 0%, transparent 44%);
-        }
-
         body[data-theme="morning"] {
             --bg-1: #1d4d3a;
             --bg-2: #2e6b4a;
@@ -156,22 +139,20 @@
             border-radius: 50%;
             background: #fff6c0;
             box-shadow: 0 0 8px 2px rgba(255, 230, 140, 0.7);
-            animation: blink 3.5s ease-in-out infinite;
         }
-        .garland-lights span:nth-child(2) { animation-delay: .3s; background: #ffd0d0; box-shadow: 0 0 8px 2px rgba(255, 170, 170, .65); }
-        .garland-lights span:nth-child(3) { animation-delay: .6s; background: #d0f0ff; box-shadow: 0 0 8px 2px rgba(150, 220, 255, .7); }
-        .garland-lights span:nth-child(4) { animation-delay: .9s; background: #fff6c0; box-shadow: 0 0 8px 2px rgba(255, 230, 140, .7); }
-        .garland-lights span:nth-child(5) { animation-delay: 1.2s; background: #ffd0d0; box-shadow: 0 0 8px 2px rgba(255, 170, 170, .65); }
-        .garland-lights span:nth-child(6) { animation-delay: 1.5s; background: #d0f0ff; box-shadow: 0 0 8px 2px rgba(150, 220, 255, .7); }
+        .garland-lights span:nth-child(2) { background: #ffd0d0; box-shadow: 0 0 8px 2px rgba(255, 170, 170, .65); }
+        .garland-lights span:nth-child(3) { background: #d0f0ff; box-shadow: 0 0 8px 2px rgba(150, 220, 255, .7); }
+        .garland-lights span:nth-child(4) { background: #fff6c0; box-shadow: 0 0 8px 2px rgba(255, 230, 140, .7); }
+        .garland-lights span:nth-child(5) { background: #ffd0d0; box-shadow: 0 0 8px 2px rgba(255, 170, 170, .65); }
+        .garland-lights span:nth-child(6) { background: #d0f0ff; box-shadow: 0 0 8px 2px rgba(150, 220, 255, .7); }
 
+        /* Снег оставлен, но облегчён */
         .snow {
             position: absolute; inset: 0;
             pointer-events: none;
             z-index: 1;
             overflow: hidden;
-            display: none; /* По умолчанию снег выключен для производительности */
         }
-        .snow.is-active { display: block; }
         .flake {
             font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", sans-serif;
             position: absolute;
@@ -296,7 +277,7 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 14px 34px rgba(0,0,0,0.22);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
             background: #fff;
             min-height: 190px;
         }
@@ -488,35 +469,12 @@
             background: radial-gradient(circle, #6aa86a 0%, transparent 70%);
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 0.6; transform: scale(0.94); }
-            50% { opacity: 1; transform: scale(1.06); }
-        }
         @keyframes fall {
             0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.85; }
-            90% { opacity: 0.85; }
-            100% { transform: translate3d(16px, 105vh, 0) rotate(300deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translate3d(14px, 105vh, 0) rotate(260deg); opacity: 0; }
         }
-
-        /* Кнопка управления снегом */
-        .snow-toggle {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            z-index: 10;
-            border: 1px solid var(--datetime-border);
-            background: linear-gradient(180deg, var(--datetime-bg-1), var(--datetime-bg-2));
-            color: #fff9e6;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 999px;
-            cursor: pointer;
-            opacity: 0.85;
-            transition: opacity 0.2s ease;
-        }
-        .snow-toggle:hover { opacity: 1; }
 
         @media (max-width: 900px) {
             .container { max-width: 760px; gap: 18px; }
@@ -570,7 +528,6 @@
             .card-status { font-size: 8.5px; padding: 2px 7px; margin-top: 5px; }
             .card-arrow { width: 24px; height: 24px; bottom: 10px; right: 10px; }
             .card-arrow svg { width: 11px; height: 11px; }
-            .snow-toggle { bottom: 10px; right: 10px; font-size: 10px; padding: 4px 8px; }
         }
 
         @media (max-width: 350px) {
@@ -586,9 +543,6 @@
     </style>
 </head>
 <body data-theme="day">
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="bg-aurora bg-aurora--2" aria-hidden="true"></div>
-
     <div class="garland" aria-hidden="true">
         <div class="garland-lights">
             <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -662,8 +616,6 @@
         </div>
     </div>
 
-    <button class="snow-toggle" id="snowToggle" type="button">Снег: выкл</button>
-
     <script>
         function getThemeByHour(hour) {
             if (hour >= 5 && hour < 11) return 'morning';
@@ -693,33 +645,20 @@
         updateDateTimeAndTheme();
         setInterval(updateDateTimeAndTheme, 1000);
 
-        // Снег по кнопке
+        // Снег: меньше и без лишнего will-change
         const snowContainer = document.getElementById('snow');
-        const snowToggle = document.getElementById('snowToggle');
-        let snowBuilt = false;
-
-        function buildSnow() {
-            if (snowBuilt) return;
-            snowBuilt = true;
-            const snowSymbols = ['❄', '❅', '❆', '•', '·'];
-            for (let i = 0; i < 26; i++) {
-                const flake = document.createElement('span');
-                flake.classList.add('flake');
-                flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
-                flake.style.left = Math.random() * 100 + '%';
-                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
-                flake.style.animationDuration = (Math.random() * 12 + 10) + 's';
-                flake.style.animationDelay = (Math.random() * -20) + 's';
-                flake.style.opacity = Math.random() * 0.5 + 0.3;
-                snowContainer.appendChild(flake);
-            }
+        const snowSymbols = ['❄', '❅', '❆', '•', '·'];
+        for (let i = 0; i < 22; i++) {
+            const flake = document.createElement('span');
+            flake.classList.add('flake');
+            flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+            flake.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            flake.style.animationDelay = (Math.random() * -20) + 's';
+            flake.style.opacity = Math.random() * 0.45 + 0.3;
+            snowContainer.appendChild(flake);
         }
-
-        snowToggle.addEventListener('click', () => {
-            const active = snowContainer.classList.toggle('is-active');
-            if (active) buildSnow();
-            snowToggle.textContent = active ? 'Снег: вкл' : 'Снег: выкл';
-        });
     </script>
 </body>
 </html>
