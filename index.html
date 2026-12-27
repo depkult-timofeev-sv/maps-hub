@@ -481,100 +481,141 @@
   }
 
   /* ===== ТЕЛЕФОН: вертикальные компактные карточки ===== */
-  @media (max-width:600px){
-    html, body{overflow:auto;}
-    .page{padding:8px 10px 12px; gap:10px; min-height:auto;}
-    .topbar{flex-direction:column; align-items:flex-start; gap:8px;}
-    .datetime{align-self:flex-start; font-size:9.5px; padding:4px 9px; gap:5px;}
-    .datetime .clock-icon{font-size:10px;}
-    .brand-mark{width:30px;height:30px;}
-    .org-line{font-size:8px;}
-    .org-sub{font-size:9px;}
-    .header h1{font-size:21px; gap:6px; margin-bottom:0;}
-    .header p{display:none;}
-    .stats{gap:6px; flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px;}
-    .stat{padding:3px 8px 3px 4px; gap:6px; flex:0 0 auto;}
-    .stat-num{width:24px;height:24px;font-size:11px;}
-    .stat-lbl{font-size:8px;}
+  /* ===== ТЕЛЕФОН: всё в один экран без скролла ===== */
+@media (max-width:600px){
+  html, body{ overflow: hidden; height: 100%; }
+  body{ min-height: 100svh; }
 
-    .container{
-      grid-template-columns:1fr;
-      grid-template-rows:none;
-      gap:8px;
-    }
-    .card{
-      flex-direction:column;
-      align-items:stretch;
-      padding:10px 12px 10px 16px;
-      border-radius:14px;
-      min-height:auto;
-      gap:0;
-    }
-    .card::before{display:none;}
-    .card::after{display:none;}
-    .card-art{
-      width:84px;height:84px;opacity:.12;
-      right:-6%; bottom:-14%;
-    }
-    .card-top{
-      display:flex; align-items:center; justify-content:space-between;
-      margin:0 0 6px; gap:8px;
-    }
-    .card-index{font-size:9px; order:1;}
-    .card-icon{font-size:22px; order:2;}
-
-    .card-type{
-      font-size:7px; padding:2px 7px; margin-bottom:4px;
-      letter-spacing:.05em;
-      white-space:normal; line-height:1.25;
-      max-width:100%;
-    }
-    .card-title{
-      font-size:16px; line-height:1.15;
-      margin:0 0 4px;
-    }
-    .card-foot{
-      margin:0; padding:0;
-      display:flex; align-items:center; justify-content:flex-start;
-    }
-    .card-open{font-size:10px; gap:4px;}
-    .card-open svg{width:12px;height:12px;}
-    .card-status{font-size:7px; padding:2px 7px;}
-    .card-status::before{width:4px;height:4px;}
+  .page{
+    padding: 4px 8px 4px;
+    gap: 5px;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
   }
 
-  @media (max-width:360px){
-    .header h1{font-size:19px;}
-    .card-title{font-size:15px;}
-    .stat-lbl{display:none;}
+  .topbar{
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .brand{ gap: 6px; }
+  .brand-mark{ width: 22px; height: 22px; }
+  .org-line{ font-size: 7px; letter-spacing: .1em; }
+  .org-sub{ font-size: 7.5px; }
+
+  .datetime{
+    font-size: 8px;
+    padding: 3px 7px;
+    gap: 4px;
+  }
+  .datetime .clock-icon{ font-size: 8.5px; }
+  .datetime .date-part{ display: none; }  /* экономим место: только время */
+
+  .hero{
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .header h1{
+    font-size: 16px;
+    gap: 4px;
+    margin: 0;
+  }
+  .header h1 .flake-emoji{ font-size: .85em; }
+  .header p{ display: none; }
+
+  .stats{
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+  .stat{
+    padding: 2px 6px 2px 3px;
+    gap: 4px;
+  }
+  .stat-num{ width: 18px; height: 18px; font-size: 9px; }
+  .stat-lbl{ font-size: 6.5px; letter-spacing: .02em; }
+
+  .container{
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
-  @media (max-height:500px) and (orientation:landscape){
-    .icicles{display:none;}
-    .header p{display:none;}
-    .footer{display:none;}
-    .hero{align-items:center;flex-direction:row;}
-    .container{
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      grid-template-rows:repeat(2,minmax(0,1fr));
-      gap:7px;
-    }
-    .card{flex-direction:column;padding:7px 9px 7px 11px;}
-    .card::before{display:none;}
-    .card::after{display:none;}
-    .card-art{width:70px;height:70px;opacity:.12;}
-    .card-top{flex-direction:row;align-items:flex-start;margin:0 0 auto;gap:5px;}
-    .card-icon{font-size:16px;}
-    .card-type{font-size:6.5px;padding:1px 5px;margin-bottom:2px;}
-    .card-title{font-size:11px;}
-    .card-foot{margin-top:5px;}
-    .card-open{font-size:0;}
-    .card-open svg{width:12px;height:12px;}
+  .card{
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 8px 5px 11px;
+    border-radius: 10px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .card::before{ display: none; }
+  .card::after{ display: none; }
+  .card-art{
+    width: 46px;
+    height: 46px;
+    opacity: .12;
+    right: -2%;
+    bottom: -18%;
   }
 
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important;}
+  .card-top{
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 7px 0 0;
+    gap: 0;
+    flex-shrink: 0;
   }
+  .card-index{ font-size: 6.5px; }
+  .card-icon{ font-size: 16px; }
+
+  .card-type{
+    font-size: 6px;
+    padding: 1px 5px;
+    margin-bottom: 1px;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .card-title{
+    font-size: 11px;
+    line-height: 1.1;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-foot{
+    margin: 0 0 0 auto;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .card-open{
+    font-size: 0;
+    gap: 0;
+  }
+  .card-open svg{ width: 11px; height: 11px; }
+
+  .card-status{
+    font-size: 6px;
+    padding: 1px 5px;
+    gap: 3px;
+  }
+  .card-status::before{ width: 3px; height: 3px; }
+
+  .footer{ display: none; }
+}
 </style>
 </head>
 <body data-theme="day">
