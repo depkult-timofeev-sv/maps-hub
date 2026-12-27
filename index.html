@@ -628,4 +628,15 @@
         const snowSymbols = ['❄', '❅', '❆', '•', '·'];
         for (let i = 0; i < 22; i++) {
             const flake = document.createElement('span');
-            flake
+            flake.classList.add('flake');
+            flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+            flake.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            flake.style.animationDelay = (Math.random() * -20) + 's';
+            flake.style.opacity = Math.random() * 0.45 + 0.3;
+            snowContainer.appendChild(flake);
+        }
+    </script>
+</body>
+</html>
