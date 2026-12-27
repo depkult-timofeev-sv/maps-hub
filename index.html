@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="initial-scale=1,width=device-width,viewport-fit=cover">
-<title>Карты имущества 2026 г.</title>
+<title>Карты имущества 2026 г. — Зимняя сказка</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
-  /* ===== БАЗА (день) ===== */
   :root{
     --ink:#122433; --ink-dim:#3d5566; --ink-faint:#7b93a4;
     --glass:rgba(255,255,255,.72); --glass-border:rgba(255,255,255,.85);
@@ -46,14 +45,9 @@
     --shadow:0 18px 40px -22px rgba(0,0,0,.8);
   }
 
-  /* ===== ПОГОДНЫЕ МОДИФИКАТОРЫ ===== */
-  /* облачно — приглушаем свечение */
   body[data-weather="cloudy"]{ filter:saturate(.88) brightness(.97); }
-  /* дождь — холоднее и темнее на светлых темах */
   body[data-weather="rain"]{ filter:saturate(.82) brightness(.93); }
-  /* снег — чуть светлее и «мягче» */
   body[data-weather="snow"]{ filter:saturate(.95) brightness(1.02); }
-  /* гроза — заметно темнее */
   body[data-weather="storm"]{ filter:saturate(.8) brightness(.88); }
 
   *{box-sizing:border-box;}
@@ -98,7 +92,6 @@
   }
   body[data-theme="night"]::after{opacity:0;}
 
-  /* ===== ЗВЁЗДЫ ===== */
   .stars{position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0; transition:opacity 1.2s ease;}
   body[data-theme="night"] .stars{opacity:1;}
   .stars::before{
@@ -138,7 +131,6 @@
   }
   body[data-theme="night"] .milkyway{opacity:1;}
 
-  /* ===== ДОЖДЬ (при data-weather="rain|storm") ===== */
   .rainfall{position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; opacity:0; transition:opacity .8s ease;}
   body[data-weather="rain"] .rainfall,
   body[data-weather="storm"] .rainfall{opacity:1;}
@@ -152,7 +144,6 @@
   }
   @keyframes rainFall{0%{transform:translateY(-20px);}100%{transform:translateY(104vh);}}
 
-  /* ===== СОСУЛЬКИ ===== */
   .icicles{
     position:relative; width:100%; max-width:1280px; margin:0 auto;
     height:clamp(16px,2.4vh,26px); flex-shrink:0; pointer-events:none; z-index:3;
@@ -173,7 +164,6 @@
   }
   @keyframes icicleGlow{0%,100%{opacity:.7;}50%{opacity:1;}}
 
-  /* ===== СНЕГОПАД ===== */
   .snowfall{position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;}
   .snowflake{
     position:absolute; top:-24px; color:#ffffff;
@@ -192,7 +182,6 @@
     100%{transform:translate3d(-12px,104vh,0) rotate(340deg);opacity:0;}
   }
 
-  /* ===== КАРКАС ===== */
   .page{
     position:relative; z-index:3;
     width:100%; max-width:1280px; margin:0 auto;
@@ -202,7 +191,6 @@
     flex:1 1 auto; min-height:0;
   }
 
-  /* ===== ВЕРХНЯЯ СТРОКА ===== */
   .topbar{
     display:flex; align-items:center; justify-content:space-between;
     gap:clamp(10px,1.6vw,20px); flex-wrap:wrap; flex-shrink:0;
@@ -251,7 +239,6 @@
     color:var(--accent); letter-spacing:.02em; transition:color .8s ease;
   }
 
-  /* ===== HERO ===== */
   .hero{
     display:flex; align-items:flex-end; justify-content:space-between;
     gap:clamp(12px,2vw,28px); flex-wrap:wrap; flex-shrink:0;
@@ -306,7 +293,6 @@
     text-transform:uppercase; white-space:nowrap;
   }
 
-  /* ===== СЕТКА ===== */
   .container{
     flex:1 1 auto; min-height:0;
     display:grid;
@@ -462,7 +448,6 @@
   .card--moskvoretsky{--c-accent:#3a7ca5;--c-accent-ink:#f0f9ff;--c-glass-1:rgba(242,249,255,.9);--c-glass-2:rgba(214,232,246,.75);}
   .card--bitsevsky{--c-accent:#4a8a4a;--c-accent-ink:#f4fff2;--c-glass-1:rgba(244,252,242,.9);--c-glass-2:rgba(220,238,214,.75);}
 
-  /* ===== ФУТЕР (только копирайт) ===== */
   .footer{
     flex-shrink:0;
     display:flex; justify-content:space-between; align-items:center;
@@ -494,45 +479,76 @@
     }
     .header p{display:none;}
   }
+
+  /* ===== ТЕЛЕФОН: вертикальные компактные карточки ===== */
   @media (max-width:600px){
-    .page{padding:8px 10px 10px; gap:7px;}
-    .container{
-      grid-template-columns:1fr;
-      grid-template-rows:repeat(6,minmax(0,1fr));
-      gap:6px;
-    }
-    .card{
-      flex-direction:row; align-items:center;
-      padding:8px 10px 8px 14px; border-radius:14px;
-    }
-    .card::before{display:none;}
-    .card::after{display:none;}
-    .card-art{width:70px;height:70px;opacity:.12;right:-4%;bottom:-10%;}
-    .card-top{
-      margin:0 9px 0 0; flex-direction:column;
-      align-items:center; justify-content:center; gap:1px; flex-shrink:0;
-    }
-    .card-index{font-size:8px;}
-    .card-icon{font-size:20px;}
-    .card-type{font-size:7px;padding:2px 6px;margin-bottom:2px;letter-spacing:.05em;}
-    .card-title{font-size:13px;}
-    .card-foot{margin:0 0 0 auto;padding:0;}
-    .card-open{font-size:0;gap:0;}
-    .card-open svg{width:15px;height:15px;}
-    .card-status{font-size:7px;padding:2px 6px;}
-    .card-status::before{width:4px;height:4px;}
-    .stat{padding:4px 8px;gap:6px;}
-    .stat-num{width:26px;height:26px;font-size:12px;}
-    .stat-lbl{font-size:8px;}
+    html, body{overflow:auto;}
+    .page{padding:8px 10px 12px; gap:10px; min-height:auto;}
+    .topbar{flex-direction:column; align-items:flex-start; gap:8px;}
+    .datetime{align-self:flex-start; font-size:9.5px; padding:4px 9px; gap:5px;}
+    .datetime .clock-icon{font-size:10px;}
     .brand-mark{width:30px;height:30px;}
     .org-line{font-size:8px;}
     .org-sub{font-size:9px;}
-    .header h1{font-size:20px;gap:5px;margin-bottom:2px;}
+    .header h1{font-size:21px; gap:6px; margin-bottom:0;}
     .header p{display:none;}
-    .datetime{font-size:9px;padding:4px 8px;gap:4px;}
-    .datetime .clock-icon{font-size:10px;}
-    .icicles{height:12px;}
+    .stats{gap:6px; flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px;}
+    .stat{padding:3px 8px 3px 4px; gap:6px; flex:0 0 auto;}
+    .stat-num{width:24px;height:24px;font-size:11px;}
+    .stat-lbl{font-size:8px;}
+
+    .container{
+      grid-template-columns:1fr;
+      grid-template-rows:none;
+      gap:8px;
+    }
+    .card{
+      flex-direction:column;
+      align-items:stretch;
+      padding:10px 12px 10px 16px;
+      border-radius:14px;
+      min-height:auto;
+      gap:0;
+    }
+    .card::before{display:none;}
+    .card::after{display:none;}
+    .card-art{
+      width:84px;height:84px;opacity:.12;
+      right:-6%; bottom:-14%;
+    }
+    .card-top{
+      display:flex; align-items:center; justify-content:space-between;
+      margin:0 0 6px; gap:8px;
+    }
+    .card-index{font-size:9px; order:1;}
+    .card-icon{font-size:22px; order:2;}
+
+    .card-type{
+      font-size:7px; padding:2px 7px; margin-bottom:4px;
+      letter-spacing:.05em;
+      white-space:normal; line-height:1.25;
+      max-width:100%;
+    }
+    .card-title{
+      font-size:16px; line-height:1.15;
+      margin:0 0 4px;
+    }
+    .card-foot{
+      margin:0; padding:0;
+      display:flex; align-items:center; justify-content:flex-start;
+    }
+    .card-open{font-size:10px; gap:4px;}
+    .card-open svg{width:12px;height:12px;}
+    .card-status{font-size:7px; padding:2px 7px;}
+    .card-status::before{width:4px;height:4px;}
   }
+
+  @media (max-width:360px){
+    .header h1{font-size:19px;}
+    .card-title{font-size:15px;}
+    .stat-lbl{display:none;}
+  }
+
   @media (max-height:500px) and (orientation:landscape){
     .icicles{display:none;}
     .header p{display:none;}
@@ -555,6 +571,7 @@
     .card-open{font-size:0;}
     .card-open svg{width:12px;height:12px;}
   }
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;}
   }
@@ -696,7 +713,6 @@
   function updateDateTime(){
     const now = new Date();
     body.setAttribute('data-theme', themeByHour(now.getHours()));
-
     const dateStr = new Intl.DateTimeFormat('ru-RU', {
       weekday:'long', day:'numeric', month:'long', year:'numeric'
     }).format(now);
@@ -770,7 +786,7 @@
     }
   }
 
-  /* ===== ПОГОДА (авто, без кнопки) ===== */
+  /* ===== ПОГОДА ===== */
   async function fetchWeather(){
     try {
       const url = 'https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173&current=weather_code,is_day&timezone=Europe%2FMoscow';
