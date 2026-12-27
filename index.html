@@ -31,7 +31,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: clamp(8px, 2vh, 28px) clamp(12px, 2vw, 32px);
+            padding: clamp(6px, 1.8vh, 26px) clamp(12px, 2vw, 36px);
             color: #fff;
             position: relative;
             transition: background 1.2s ease;
@@ -104,8 +104,8 @@
         .garland {
             position: relative;
             width: 100%;
-            max-width: 860px;
-            height: clamp(16px, 3vh, 34px);
+            max-width: 1080px;
+            height: clamp(18px, 3.2vh, 36px);
             margin: 0 auto clamp(2px, 0.8vh, 8px);
             pointer-events: none;
             z-index: 3;
@@ -192,12 +192,12 @@
             position: relative;
             z-index: 2;
             flex-shrink: 0;
-            max-width: 860px;
+            max-width: 1080px;
         }
 
         .org-line {
             display: inline-block;
-            font-size: clamp(11px, 1.35vh, 15px);
+            font-size: clamp(12px, 1.5vh, 16px);
             font-weight: 700;
             letter-spacing: 1.4px;
             text-transform: uppercase;
@@ -211,7 +211,7 @@
             align-items: center;
             gap: clamp(5px, 0.8vw, 10px);
             padding: clamp(4px, 0.7vh, 7px) clamp(10px, 1.4vw, 18px);
-            font-size: clamp(10px, 1.15vh, 13px);
+            font-size: clamp(11px, 1.25vh, 14px);
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -234,7 +234,7 @@
         }
 
         .header h1 {
-            font-size: clamp(22px, min(4vh, 3.6vw), 42px);
+            font-size: clamp(24px, min(4.4vh, 3.8vw), 46px);
             font-weight: 800;
             margin: 0 0 clamp(4px, 0.8vh, 10px);
             letter-spacing: -0.5px;
@@ -246,7 +246,7 @@
             flex-wrap: wrap;
         }
         .header p {
-            font-size: clamp(12px, 1.45vh, 16px);
+            font-size: clamp(13px, 1.55vh, 17px);
             margin: 0;
             opacity: 0.92;
             text-shadow: 0 2px 8px rgba(0,0,0,0.3);
@@ -254,17 +254,17 @@
 
         .container {
             width: 100%;
-            max-width: min(860px, 92vw);
+            max-width: min(1080px, 94vw);
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: clamp(10px, 1.8vh, 20px);
+            gap: clamp(12px, 2vh, 22px);
             position: relative;
             z-index: 2;
         }
 
         .card {
-            border-radius: clamp(14px, 1.8vh, 22px);
-            padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2vw, 24px) clamp(14px, 2vh, 20px);
+            border-radius: clamp(16px, 2vh, 24px);
+            padding: clamp(16px, 2.6vh, 26px) clamp(18px, 2.2vw, 28px) clamp(16px, 2.4vh, 24px);
             text-decoration: none;
             color: #222;
             display: flex;
@@ -272,15 +272,15 @@
             justify-content: flex-start;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+            box-shadow: 0 14px 34px rgba(0,0,0,0.22);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
             background: #fff;
-            min-height: clamp(100px, 15vh, 150px);
+            min-height: clamp(120px, 17vh, 180px);
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 18px 40px rgba(0,0,0,0.3), 0 0 24px rgba(255, 230, 140, 0.16);
+            box-shadow: 0 20px 44px rgba(0,0,0,0.3), 0 0 28px rgba(255, 230, 140, 0.18);
         }
 
         .card::before {
@@ -294,10 +294,10 @@
         .card::after {
             content: "";
             position: absolute;
-            width: clamp(110px, 16vh, 170px);
-            height: clamp(110px, 16vh, 170px);
+            width: clamp(130px, 18vh, 190px);
+            height: clamp(130px, 18vh, 190px);
             border-radius: 50%;
-            right: -45px; top: -45px;
+            right: -50px; top: -50px;
             opacity: 0.25;
             pointer-events: none;
             z-index: 0;
@@ -306,8 +306,8 @@
         .card > * { position: relative; z-index: 1; }
 
         .card-icon {
-            font-size: clamp(28px, 4.4vh, 46px);
-            margin-bottom: clamp(6px, 0.9vh, 10px);
+            font-size: clamp(34px, 5.2vh, 54px);
+            margin-bottom: clamp(8px, 1.2vh, 14px);
             line-height: 1;
             display: inline-block;
             width: fit-content;
@@ -319,18 +319,18 @@
 
         .card-type {
             display: inline-block;
-            font-size: clamp(8.5px, 1.05vh, 11.5px);
+            font-size: clamp(10px, 1.2vh, 13px);
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
-            padding: clamp(2px, 0.4vh, 4px) clamp(7px, 0.9vw, 11px);
+            padding: clamp(3px, 0.5vh, 5px) clamp(8px, 1vw, 12px);
             border-radius: 999px;
-            margin-bottom: clamp(5px, 0.8vh, 10px);
+            margin-bottom: clamp(6px, 1vh, 12px);
             width: fit-content;
         }
 
         .card-title {
-            font-size: clamp(15px, 2vh, 24px);
+            font-size: clamp(18px, 2.4vh, 28px);
             font-weight: 800;
             margin: 0;
             color: #1f2d1f;
@@ -340,10 +340,10 @@
 
         .card-arrow {
             position: absolute;
-            bottom: clamp(10px, 1.6vh, 18px);
-            right: clamp(10px, 1.4vw, 18px);
-            width: clamp(24px, 3.2vh, 36px);
-            height: clamp(24px, 3.2vh, 36px);
+            bottom: clamp(12px, 1.8vh, 20px);
+            right: clamp(12px, 1.6vw, 20px);
+            width: clamp(28px, 3.8vh, 42px);
+            height: clamp(28px, 3.8vh, 42px);
             border-radius: 50%;
             background: rgba(31, 45, 31, 0.08);
             display: flex;
@@ -355,8 +355,8 @@
             z-index: 1;
         }
         .card-arrow svg {
-            width: clamp(11px, 1.4vh, 16px);
-            height: clamp(11px, 1.4vh, 16px);
+            width: clamp(13px, 1.7vh, 19px);
+            height: clamp(13px, 1.7vh, 19px);
             stroke: #1f2d1f;
             stroke-width: 2.5;
             fill: none;
@@ -391,7 +391,7 @@
         }
         .card--wip:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.25);
         }
         .card--wip:hover .card-icon { transform: scale(1.05) translateY(-2px); }
         .card--wip:hover .card-arrow { opacity: 0; transform: translateX(-6px); }
@@ -401,22 +401,22 @@
             display: inline-flex;
             align-items: center;
             gap: clamp(5px, 0.6vw, 7px);
-            margin-top: clamp(6px, 0.9vh, 10px);
-            font-size: clamp(8.5px, 1vh, 11px);
+            margin-top: clamp(8px, 1.1vh, 12px);
+            font-size: clamp(10px, 1.15vh, 12.5px);
             font-weight: 700;
             letter-spacing: 0.5px;
             text-transform: uppercase;
             color: #8a5a1f;
             background: #fff2d6;
             border: 1px dashed rgba(180, 130, 40, 0.55);
-            padding: clamp(2px, 0.35vh, 4px) clamp(7px, 0.9vw, 11px);
+            padding: clamp(3px, 0.45vh, 5px) clamp(8px, 1vw, 12px);
             border-radius: 999px;
             width: fit-content;
         }
         .card-status::before {
             content: "";
-            width: clamp(5px, 0.6vh, 7px);
-            height: clamp(5px, 0.6vh, 7px);
+            width: clamp(6px, 0.7vh, 8px);
+            height: clamp(6px, 0.7vh, 8px);
             border-radius: 50%;
             background: #e0a030;
         }
@@ -452,7 +452,7 @@
             .badge { font-size: 8px; padding: 2px 8px; margin-bottom: 3px; }
             .header h1 { font-size: 18px; margin-bottom: 2px; }
             .header p { font-size: 10px; }
-            .container { max-width: 680px; gap: 6px; }
+            .container { max-width: 760px; gap: 6px; }
             .card { padding: 8px 10px; min-height: 80px; border-radius: 12px; }
             .card-icon { font-size: 22px; margin-bottom: 3px; }
             .card-type { font-size: 7px; padding: 1px 6px; margin-bottom: 3px; }
