@@ -15,7 +15,6 @@
         }
 
         body {
-            height: 100vh;
             min-height: 100vh;
             background:
                 radial-gradient(circle at 20% 15%, var(--glow-1) 0%, transparent 42%),
@@ -26,10 +25,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 56px 24px 18px; /* место сверху под лампочки и время */
+            padding: 28px 24px 32px;
             color: #fff;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             transition: background 1.2s ease;
         }
 
@@ -41,7 +41,8 @@
             --glow-2: rgba(190, 255, 210, 0.22);
             --glow-3: rgba(40, 90, 60, 0.45);
             --flake-color: rgba(255, 250, 235, 0.85);
-            --datetime-bg: rgba(26, 56, 38, 0.82);
+            --datetime-bg-1: rgba(255,255,255,0.15);
+            --datetime-bg-2: rgba(255,255,255,0.06);
             --datetime-border: rgba(255, 240, 190, 0.45);
         }
 
@@ -53,7 +54,8 @@
             --glow-2: rgba(255, 215, 120, 0.22);
             --glow-3: rgba(30, 70, 50, 0.55);
             --flake-color: rgba(255,255,255,0.85);
-            --datetime-bg: rgba(20, 48, 32, 0.82);
+            --datetime-bg-1: rgba(255,255,255,0.14);
+            --datetime-bg-2: rgba(255,255,255,0.06);
             --datetime-border: rgba(255, 235, 170, 0.38);
         }
 
@@ -65,7 +67,8 @@
             --glow-2: rgba(255, 205, 140, 0.18);
             --glow-3: rgba(20, 45, 30, 0.6);
             --flake-color: rgba(255, 245, 230, 0.85);
-            --datetime-bg: rgba(28, 46, 34, 0.82);
+            --datetime-bg-1: rgba(255,245,225,0.15);
+            --datetime-bg-2: rgba(255,245,225,0.06);
             --datetime-border: rgba(255, 220, 170, 0.48);
         }
 
@@ -77,7 +80,8 @@
             --glow-2: rgba(150, 180, 255, 0.16);
             --glow-3: rgba(5, 20, 12, 0.7);
             --flake-color: rgba(225, 240, 255, 0.85);
-            --datetime-bg: rgba(8, 24, 16, 0.86);
+            --datetime-bg-1: rgba(210,230,255,0.12);
+            --datetime-bg-2: rgba(210,230,255,0.05);
             --datetime-border: rgba(190, 220, 255, 0.38);
         }
 
@@ -104,33 +108,31 @@
             transition: background 1.2s ease;
         }
 
-        /* Гирлянда в самом верху, на всю ширину страницы */
         .garland {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            position: relative;
             width: 100%;
-            height: 30px;
-            margin: 0;
+            max-width: 1160px;
+            height: 34px;
+            margin: 0 auto 8px;
             pointer-events: none;
-            z-index: 6;
+            z-index: 3;
+            flex-shrink: 0;
         }
         .garland::before {
             content: "";
             position: absolute;
-            top: 3px; left: 0;
+            top: 6px; left: 0;
             width: 100%;
-            height: 20px;
-            border-bottom: 2px solid rgba(255, 220, 150, 0.30);
+            height: 22px;
+            border-bottom: 2px solid rgba(255, 220, 150, 0.32);
             border-radius: 0 0 50% 50%;
         }
         .garland-lights {
             position: absolute;
-            top: 3px; left: 0; right: 0;
+            top: 6px; left: 0; right: 0;
             display: flex;
             justify-content: space-around;
-            padding: 0 2%;
+            padding: 0 4%;
         }
         .garland-lights span {
             width: 10px; height: 10px;
@@ -144,39 +146,7 @@
         .garland-lights span:nth-child(5) { background: #ffd0d0; box-shadow: 0 0 8px 2px rgba(255, 170, 170, .65); }
         .garland-lights span:nth-child(6) { background: #d0f0ff; box-shadow: 0 0 8px 2px rgba(150, 220, 255, .7); }
 
-        /* Время справа сверху, ниже лампочек */
-        .datetime {
-            position: fixed;
-            top: 40px;
-            right: 24px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            color: #fff9e6;
-            background: var(--datetime-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--datetime-border);
-            border-radius: 999px;
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,0.16),
-                0 4px 14px rgba(0,0,0,0.28);
-            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            z-index: 10;
-            white-space: nowrap;
-        }
-        .datetime .clock-icon { font-size: 15px; line-height: 1; }
-        .datetime .date-part { opacity: 0.95; }
-        .datetime .time-part {
-            font-variant-numeric: tabular-nums;
-            font-weight: 800;
-            color: #fff3c4;
-        }
-
+        /* Снег оставлен, но облегчён */
         .snow {
             position: absolute; inset: 0;
             pointer-events: none;
@@ -193,30 +163,60 @@
             animation: fall linear infinite;
         }
 
+        .datetime {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: #fff9e6;
+            background: linear-gradient(180deg, var(--datetime-bg-1), var(--datetime-bg-2));
+            border: 1px solid var(--datetime-border);
+            border-radius: 999px;
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.2),
+                0 6px 18px rgba(0,0,0,0.18);
+            text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            z-index: 4;
+            white-space: nowrap;
+        }
+        .datetime .clock-icon { font-size: 17px; line-height: 1; }
+        .datetime .date-part { opacity: 0.95; }
+        .datetime .time-part {
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            color: #fff3c4;
+        }
+
         .header {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 28px;
             position: relative;
             z-index: 2;
         }
 
         .org-line {
             display: inline-block;
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #f4fff4;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             text-shadow: 0 2px 12px rgba(0,0,0,0.35);
         }
 
         .badge {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            padding: 6px 16px;
-            font-size: 12.5px;
+            gap: 10px;
+            padding: 7px 18px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 1.1px;
             text-transform: uppercase;
@@ -225,7 +225,7 @@
             border: 1px solid rgba(255, 240, 180, 0.45);
             border-radius: 999px;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 20px rgba(0,0,0,0.18);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
             text-shadow: 0 1px 4px rgba(0,0,0,0.25);
             position: relative;
         }
@@ -239,9 +239,9 @@
         }
 
         .header h1 {
-            font-size: clamp(30px, 3.4vw, 42px);
+            font-size: clamp(28px, 3.8vw, 44px);
             font-weight: 800;
-            margin: 0 0 8px;
+            margin: 0 0 10px;
             letter-spacing: -0.5px;
             text-shadow: 0 4px 18px rgba(0,0,0,0.35);
             display: flex;
@@ -251,7 +251,7 @@
             flex-wrap: wrap;
         }
         .header p {
-            font-size: 15.5px;
+            font-size: 16px;
             margin: 0;
             opacity: 0.92;
             text-shadow: 0 2px 8px rgba(0,0,0,0.3);
@@ -259,17 +259,17 @@
 
         .container {
             width: 100%;
-            max-width: 1180px;
+            max-width: 1160px;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            gap: 24px;
             position: relative;
             z-index: 2;
         }
 
         .card {
-            border-radius: 22px;
-            padding: 26px 28px 22px;
+            border-radius: 24px;
+            padding: 28px 28px 24px;
             text-decoration: none;
             color: #222;
             display: flex;
@@ -279,7 +279,7 @@
             box-shadow: 0 14px 34px rgba(0,0,0,0.22);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
             background: #fff;
-            min-height: 180px;
+            min-height: 190px;
         }
 
         .card:hover {
@@ -309,8 +309,8 @@
         .card > * { position: relative; z-index: 1; }
 
         .card-icon {
-            font-size: 48px;
-            margin-bottom: 10px;
+            font-size: 52px;
+            margin-bottom: 12px;
             line-height: 1;
             display: inline-block;
             width: fit-content;
@@ -328,12 +328,12 @@
             text-transform: uppercase;
             padding: 5px 12px;
             border-radius: 999px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             width: fit-content;
         }
 
         .card-title {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 800;
             margin: 0;
             color: #1f2d1f;
@@ -343,10 +343,10 @@
 
         .card-arrow {
             position: absolute;
-            bottom: 22px;
-            right: 22px;
-            width: 38px;
-            height: 38px;
+            bottom: 24px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: rgba(31, 45, 31, 0.08);
             display: flex;
@@ -358,7 +358,7 @@
             z-index: 1;
         }
         .card-arrow svg {
-            width: 17px; height: 17px;
+            width: 18px; height: 18px;
             stroke: #1f2d1f;
             stroke-width: 2.5;
             fill: none;
@@ -428,8 +428,8 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            margin-top: 10px;
-            font-size: 11px;
+            margin-top: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 0.6px;
             text-transform: uppercase;
@@ -476,62 +476,26 @@
             100% { transform: translate3d(14px, 105vh, 0) rotate(260deg); opacity: 0; }
         }
 
-        /* Низкие экраны */
-        @media (max-height: 860px) and (min-width: 901px) {
-            body { padding: 48px 24px 10px; }
-            .garland { height: 24px; }
-            .garland::before { top: 2px; height: 15px; }
-            .garland-lights { top: 2px; }
-            .garland-lights span { width: 8px; height: 8px; }
-            .datetime { top: 30px; padding: 5px 13px; font-size: 13px; }
-            .header { margin-bottom: 12px; }
-            .org-line { font-size: 12px; margin-bottom: 3px; }
-            .badge { font-size: 10.5px; padding: 5px 12px; margin-bottom: 6px; }
-            .header h1 { font-size: 30px; margin-bottom: 5px; }
-            .header p { font-size: 13px; }
-            .container { gap: 14px; }
-            .card { min-height: 140px; padding: 18px 20px 14px; border-radius: 18px; }
-            .card-icon { font-size: 38px; margin-bottom: 6px; }
-            .card-type { font-size: 10px; padding: 4px 9px; margin-bottom: 6px; }
-            .card-title { font-size: 20px; }
-            .card-status { font-size: 9.5px; padding: 3px 9px; margin-top: 6px; }
-            .card-arrow { width: 30px; height: 30px; bottom: 14px; right: 14px; }
-            .card-arrow svg { width: 14px; height: 14px; }
-        }
-
         @media (max-width: 900px) {
-            body {
-                height: auto;
-                min-height: 100svh;
-                overflow-y: auto;
-                justify-content: flex-start;
-                padding: 52px 14px 20px;
-            }
-            .garland { position: fixed; height: 24px; }
-            .garland::before { top: 2px; height: 14px; }
-            .garland-lights { top: 2px; }
-            .garland-lights span { width: 7px; height: 7px; }
-            .datetime {
-                position: fixed;
-                top: 28px;
-                right: 12px;
-                font-size: 12px;
-                padding: 4px 12px;
-            }
-            .container { max-width: 760px; gap: 14px; }
-            .card { min-height: 150px; padding: 20px 18px 16px; }
-            .card-icon { font-size: 38px; }
-            .card-title { font-size: 20px; }
+            .container { max-width: 760px; gap: 18px; }
+            .card { min-height: 160px; padding: 24px 22px 20px; }
+            .card-icon { font-size: 44px; }
+            .card-title { font-size: 22px; }
         }
 
         @media (max-width: 600px) {
-            body { padding: 46px 10px 18px; }
-            .garland { height: 20px; }
-            .garland::before { top: 2px; height: 12px; }
-            .garland-lights { top: 2px; }
+            body {
+                justify-content: flex-start;
+                padding: 48px 10px 18px;
+                min-height: 100svh;
+                overflow-y: hidden;
+            }
+            .garland { height: 22px; margin-bottom: 2px; }
+            .garland::before { top: 3px; height: 14px; }
+            .garland-lights { top: 3px; }
             .garland-lights span { width: 6px; height: 6px; }
             .datetime {
-                top: 24px;
+                top: 10px;
                 right: 10px;
                 font-size: 10.5px;
                 padding: 4px 10px;
@@ -539,7 +503,7 @@
             }
             .datetime .clock-icon { font-size: 12px; }
             .header { margin-bottom: 10px; }
-            .org-line { font-size: 10.5px; letter-spacing: 0.8px; margin-bottom: 3px; }
+            .org-line { font-size: 10.5px; letter-spacing: 0.8px; margin-bottom: 4px; }
             .badge { font-size: 9.5px; padding: 4px 10px; margin-bottom: 6px; gap: 6px; }
             .header h1 { font-size: 22px; gap: 5px; margin-bottom: 4px; }
             .header p { font-size: 12px; line-height: 1.3; padding: 0 6px; }
@@ -585,13 +549,13 @@
         </div>
     </div>
 
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
     <div class="datetime" aria-live="polite">
         <span class="clock-icon" aria-hidden="true">🕒</span>
         <span class="date-part" id="datePart">—</span>
         <span class="time-part" id="timePart">--:--:--</span>
     </div>
-
-    <div class="snow" id="snow" aria-hidden="true"></div>
 
     <div class="header">
         <div class="org-line">ГАУК г. Москвы «Парки Москвы»</div>
@@ -681,6 +645,7 @@
         updateDateTimeAndTheme();
         setInterval(updateDateTimeAndTheme, 1000);
 
+        // Снег: меньше и без лишнего will-change
         const snowContainer = document.getElementById('snow');
         const snowSymbols = ['❄', '❅', '❆', '•', '·'];
         for (let i = 0; i < 22; i++) {
