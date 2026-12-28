@@ -21,24 +21,34 @@
     --radius:24px;
   }
 
+  /* ===== ДЕНЬ ===== */
   body[data-theme="day"]{
     --bg-1:#eef7ff; --bg-2:#dcebf8; --bg-3:#c2d9ec;
     --glow-1:rgba(160,210,255,.4); --glow-2:rgba(220,240,255,.5);
+    --accent:#2b7bb9; --focus:#1f6aa3;
     --ink:#0f1e2e; --ink-dim:#3a5468; --ink-faint:#7a95aa;
     --glass:rgba(255,255,255,.68); --glass-border:rgba(255,255,255,.85);
   }
+
+  /* ===== УТРО ===== */
   body[data-theme="morning"]{
     --bg-1:#fdf5f8; --bg-2:#f0e4ec; --bg-3:#dccad8;
-    --glow-1:rgba(255,190,200,.4); --glow-2:rgba(230,210,250,.4);
+    --glow-1:rgba(255,190,200,.45); --glow-2:rgba(255,220,180,.4);
     --accent:#b56a8a; --focus:#9a4f70;
     --ink:#2a1e2a; --ink-dim:#5c4a5c; --ink-faint:#9a8a9a;
+    --glass:rgba(255,255,255,.7); --glass-border:rgba(255,255,255,.9);
   }
+
+  /* ===== ВЕЧЕР ===== */
   body[data-theme="evening"]{
     --bg-1:#eef0fb; --bg-2:#dcdff5; --bg-3:#c8c2e0;
-    --glow-1:rgba(190,170,255,.4); --glow-2:rgba(255,210,180,.35);
+    --glow-1:rgba(190,170,255,.45); --glow-2:rgba(255,210,180,.35);
     --accent:#6a5bb5; --focus:#5446a0;
     --ink:#1a1e33; --ink-dim:#474b66; --ink-faint:#8286a0;
+    --glass:rgba(255,255,255,.68); --glass-border:rgba(255,255,255,.85);
   }
+
+  /* ===== НОЧЬ ===== */
   body[data-theme="night"]{
     --bg-1:#0a1224; --bg-2:#080e1c; --bg-3:#050812;
     --glow-1:rgba(90,130,230,.3); --glow-2:rgba(150,180,255,.2);
@@ -65,7 +75,7 @@
     min-height:100svh;
   }
 
-  /* Снежинки на фоне — мягкие, не мешают */
+  /* Мягкие снежинки на фоне */
   body::before{
     content:"";
     position:fixed; inset:0;
@@ -83,7 +93,23 @@
   }
   body[data-theme="night"]::before{opacity:.2;}
 
-  .stars, .milkyway, .icicles, .rainfall{display:none;}
+  /* Звёзды только ночью */
+  body[data-theme="night"]::after{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent 60%),
+      radial-gradient(1.2px 1.2px at 28% 42%, #cfe0ff, transparent 60%),
+      radial-gradient(1.8px 1.8px at 46% 12%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 64% 34%, #b8ccff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 82% 22%, #fff, transparent 60%),
+      radial-gradient(1.2px 1.2px at 92% 58%, #d6e4ff, transparent 60%),
+      radial-gradient(1px 1px at 18% 68%, #fff, transparent 60%),
+      radial-gradient(1.6px 1.6px at 54% 76%, #cfe0ff, transparent 60%),
+      radial-gradient(1.2px 1.2px at 76% 84%, #fff, transparent 60%);
+    animation:twinkle 4.8s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{0%{opacity:.5;}100%{opacity:1;}}
 
   .snowfall{
     position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
@@ -257,7 +283,7 @@
       inset 0 -1px 0 rgba(0,0,0,.4);
   }
 
-  /* Цветная полоса-акцент слева */
+  /* Цветная полоса слева */
   .card::before{
     content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
     background:linear-gradient(to bottom, var(--c-accent), transparent);
@@ -429,7 +455,7 @@
     .header p{display:none;}
   }
 
-  /* ТЕЛЕФОН: компактные строки, всё на одном экране */
+  /* ТЕЛЕФОН */
   @media (max-width:600px){
     html, body{ overflow: hidden; height: 100%; }
     body{ min-height: 100svh; }
@@ -508,9 +534,7 @@
       min-height: 0;
       overflow: hidden;
     }
-    .card::before{
-      width: 4px;
-    }
+    .card::before{ width: 4px; }
     .card::after{ display: none; }
     .card-art{
       width: 56px;
@@ -567,10 +591,7 @@
       align-items: center;
       justify-content: flex-end;
     }
-    .card-open{
-      font-size: 0;
-      gap: 0;
-    }
+    .card-open{ font-size: 0; gap: 0; }
     .card-open svg{ width: 16px; height: 16px; }
 
     .card-status{
@@ -617,7 +638,7 @@
           <span class="flake-emoji" aria-hidden="true">❄</span>
           Карты имущества
         </h1>
-        <p>Выберите территорию, чтобы открыть каталог и интерактивную карту.</p>
+        <p>Зимняя карта территорий: выберите объект, чтобы открыть каталог и интерактивную карту.</p>
       </div>
 
       <div class="stats">
@@ -727,7 +748,7 @@
   updateDateTime();
   setInterval(updateDateTime, 1000);
 
-  /* Снегопад — лёгкий, ненавязчивый */
+  /* Снегопад */
   const snowfall = document.getElementById('snowfall');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
